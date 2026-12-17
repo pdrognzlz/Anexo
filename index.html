@@ -64,9 +64,9 @@ header{position:sticky;top:0;z-index:20;background:var(--head);
 @keyframes pulse{50%{opacity:.35}}
 .iconbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--iconBg);border:.5px solid var(--iconBorder)}
 .iconbtn svg{width:19px;height:19px}
-.caja{background:var(--cajaBg);border:1px solid var(--cajaBorder);border-radius:18px;padding:14px 16px;margin-bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.caja{background:var(--cajaBg);border:1px solid var(--cajaBorder);border-radius:18px;padding:9px 16px 8px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .caja .lbl{font-size:13px;color:var(--muted);font-weight:500}
-.caja .amt{font-size:34px;font-weight:700;letter-spacing:-.8px;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:2px}
+.caja .amt{font-size:34px;font-weight:700;letter-spacing:-.8px;font-variant-numeric:tabular-nums;line-height:1.05;margin-top:0}
 .caja .side{text-align:right;font-size:12.5px;color:var(--muted);line-height:1.55;font-variant-numeric:tabular-nums}
 .caja .side b{font-weight:600}
 .pos{color:var(--green)} .neg{color:var(--red)}
@@ -76,6 +76,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 @media (pointer:coarse) and (max-width:1024px){
   html,body{height:100%;overflow:hidden}
   header{position:fixed;left:0;right:0;top:0}
+  .dock{bottom:calc(env(safe-area-inset-bottom) + 2px)}
   #scroller{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-top:calc(var(--headH,190px) + 4px)}
 }
 .month{display:flex;justify-content:space-between;align-items:baseline;margin:20px 4px 8px;font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
@@ -279,7 +280,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 
 <script>
 'use strict';
-const VERSION = '1.1.6';
+const VERSION = '1.1.7';
 const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last' };
 const $ = s => document.querySelector(s);
@@ -547,7 +548,7 @@ function render(){
       const right = isCan ? `${groups[k]} ${groups[k] === 1 ? 'cancelación' : 'cancelaciones'}` : (isIng ? '+' : '−') + fmtEur(groups[k]);
       html += `<div class="month"><span>${monthLabel(k)}</span><span>${right}</span></div>`;
     }
-    const title = isCan ? `Se canceló el pase del ${dmy(r.fecha)}.`
+    const title = isCan ? `Se canceló el ${fmtDate(r.fecha)}.`
       : `${fmtDate(r.fecha)}${isIng && r.focos ? `<span class="badge" title="Focos" aria-label="Focos">${bulb}</span>` : ''}`;
     html += `<div class="swipe" data-id="${esc(r.id)}">
       <button class="del" aria-label="Eliminar">${trash}Eliminar</button>
