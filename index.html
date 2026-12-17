@@ -21,7 +21,7 @@ if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
 <style>
 :root{
   color-scheme:light dark;
-  --bg:#e9e9ee; --card:#fff; --card2:#e5e5ea; --iconBorder:rgba(0,0,0,.12); --cajaBorder:rgba(31,157,72,.35); --text:#000; --muted:#6e6e73; --sep:rgba(60,60,67,.16);
+  --bg:#e9e9ee; --card:#fff; --card2:#e5e5ea; --iconBg:#e5e5ea; --iconBorder:rgba(0,0,0,.12); --cajaBorder:rgba(31,157,72,.35); --text:#000; --muted:#6e6e73; --sep:rgba(60,60,67,.16);
   --green:#1f9d48; --red:#e5352b; --accent:#30b350; --accentTxt:#fff;
   --glass:rgba(255,255,255,.62); --glassBorder:rgba(255,255,255,.75); --glassShadow:0 0 18px rgba(0,0,0,.16),0 0 3px rgba(0,0,0,.08);
   --head:rgba(255,255,255,.62); --cajaBg:#dcf2e2;
@@ -31,14 +31,14 @@ if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
 :root[data-theme="dark"]{color-scheme:dark}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
+    --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
     --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000;
     --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:0 8px 30px rgba(0,0,0,.6);
     --head:rgba(44,44,46,.72); --cajaBg:#12301c; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
   }
 }
 :root[data-theme="dark"]{
-  --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
+  --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
   --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000;
   --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:0 8px 30px rgba(0,0,0,.6);
   --head:rgba(44,44,46,.72); --cajaBg:#12301c; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
@@ -62,7 +62,7 @@ header{position:sticky;top:0;z-index:20;background:var(--head);
 .dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
 .dot.ok{background:var(--green)} .dot.busy{background:#ff9f0a;animation:pulse 1s infinite} .dot.err{background:var(--red)}
 @keyframes pulse{50%{opacity:.35}}
-.iconbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:.5px solid var(--iconBorder)}
+.iconbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--iconBg);border:.5px solid var(--iconBorder)}
 .iconbtn svg{width:19px;height:19px}
 .caja{background:var(--cajaBg);border:1px solid var(--cajaBorder);border-radius:18px;padding:14px 16px;margin-bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .caja .lbl{font-size:13px;color:var(--muted);font-weight:500}
@@ -87,10 +87,12 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .card .notes{font-size:13.5px;color:var(--muted);margin-top:6px;padding-top:5px;border-top:.5px solid var(--sep);white-space:pre-wrap;word-break:break-word}
 .card .money{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .card.pending{opacity:.7}
-.badge{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:600;padding:2px 7px 2px 5px;border-radius:20px;background:rgba(255,204,0,.2);color:#b38600;margin-left:6px;vertical-align:2px;text-transform:none}
+.badge{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,204,0,.2);color:#b38600;margin-left:6px;vertical-align:2px;text-transform:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .badge{color:#ffd60a;background:rgba(255,214,10,.16)}}
 :root[data-theme="dark"] .badge{color:#ffd60a;background:rgba(255,214,10,.16)}
-.badge svg{width:12px;height:12px}
+.badge svg{width:13px;height:13px}
+.lblicon{display:inline-flex;align-items:center;gap:6px}
+.lblicon svg{width:17px;height:17px;color:#e0a800}
 .more{margin:14px 0 0}
 .empty{text-align:center;color:var(--muted);padding:60px 20px;font-size:15px}
 
@@ -130,7 +132,15 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .row input,.row textarea{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:inherit;font-size:16px;text-align:right;outline:none;padding:13px 0}
 .row input[type=date]{-webkit-appearance:none;appearance:none;text-align:right;min-height:24px}
 .row input[type=date]::-webkit-date-and-time-value{text-align:right}
+.datebox{flex:1;display:flex;justify-content:flex-end;position:relative;min-width:0}
+.datebox input{flex:1}
+#fFechaTxt{display:none;font-size:16px;padding:13px 0}
+@media (pointer:coarse) and (max-width:1024px){
+  #fFechaTxt{display:block}
+  .datebox input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+}
 .row.big input{font-size:22px;font-weight:600}
+.row.big .eur{font-size:22px;font-weight:600;margin-left:-6px}
 .row.area{align-items:flex-start}
 .row.area label{padding-top:14px}
 .row textarea{text-align:left;resize:none;min-height:90px;padding:14px 0}
@@ -215,9 +225,9 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
     <button class="link bold" id="btnSave">Guardar</button>
   </div>
   <div class="group">
-    <div class="row"><label for="fFecha">Fecha</label><input type="date" id="fFecha" required></div>
-    <div class="row" id="rowFocos"><label for="fFocos">Focos</label><label class="switch"><input type="checkbox" id="fFocos"><span></span></label></div>
-    <div class="row big"><label for="fImporte">Importe</label><input id="fImporte" inputmode="decimal" placeholder="0,00 €" autocomplete="off"></div>
+    <div class="row"><label for="fFecha">Fecha</label><div class="datebox"><span id="fFechaTxt"></span><input type="date" id="fFecha" required></div></div>
+    <div class="row" id="rowFocos"><label for="fFocos" class="lblicon">Focos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg></label><label class="switch"><input type="checkbox" id="fFocos"><span></span></label></div>
+    <div class="row big"><label for="fImporte">Importe</label><input id="fImporte" inputmode="decimal" placeholder="0,00" autocomplete="off"><span class="eur">€</span></div>
   </div>
   <div class="group">
     <div class="row area"><label for="fNotas">Notas:</label><textarea id="fNotas" placeholder="Observaciones (opcional)"></textarea></div>
@@ -259,7 +269,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 
 <script>
 'use strict';
-const VERSION = '1.1.2';
+const VERSION = '1.1.3';
 const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last' };
 const $ = s => document.querySelector(s);
@@ -377,7 +387,7 @@ function headers(extra){
 async function fetchRemote(){
   const url = apiUrl() + '?ref=' + encodeURIComponent(S.cfg.branch) + '&t=' + Date.now();
   const res = await fetch(url, {headers: headers(), cache:'no-store'});
-  if (res.status === 404) return { data:{ingresos:[],gastos:[]}, sha:null, missing:true };
+  if (res.status === 404) { await diagnose(); return { data:{ingresos:[],gastos:[]}, sha:null, missing:true }; }
   if (!res.ok) throw httpErr(res);
   const j = await res.json();
   let wb;
@@ -387,8 +397,20 @@ async function fetchRemote(){
     if (!raw.ok) throw httpErr(raw);
     wb = XLSX.read(await raw.arrayBuffer(), {type:'array'});
   }
+  if (!wb.SheetNames.some(n => ['ingresos','gastos'].includes(norm(n)))) throw msgErr('El Excel no tiene hojas Ingresos/Gastos');
   return { data: parseWB(wb), sha: j.sha };
 }
+// Si el archivo no aparece, averigua qué dato de Ajustes está mal
+async function diagnose(){
+  const base = `https://api.github.com/repos/${encodeURIComponent(S.cfg.owner)}/${encodeURIComponent(S.cfg.repo)}`;
+  const r = await fetch(base, {headers: headers(), cache:'no-store'});
+  if (r.status === 404) throw msgErr('Usuario o repositorio no encontrado', 404);
+  if (!r.ok) throw httpErr(r);
+  const b = await fetch(base + '/branches/' + encodeURIComponent(S.cfg.branch), {headers: headers(), cache:'no-store'});
+  if (b.status === 404) throw msgErr(`Rama «${S.cfg.branch}» no encontrada`, 404);
+  if (!b.ok) throw httpErr(b);
+}
+function msgErr(msg, status){ const e = new Error(msg); e.msg = msg; e.status = status; return e; }
 async function putRemote(data, sha, msg){
   const body = { message: msg, branch: S.cfg.branch, content: XLSX.write(buildWB(data), {type:'base64', bookType:'xlsx'}) };
   if (sha) body.sha = sha;
@@ -398,14 +420,15 @@ async function putRemote(data, sha, msg){
 }
 function httpErr(res){ const e = new Error('HTTP ' + res.status); e.status = res.status; return e; }
 
-async function sync(){
-  if (!configured()) { setStatus('err','Configura GitHub'); render(); return; }
+async function sync(manual){
+  if (!configured()) { setStatus('err','Configura GitHub'); if (manual) toast('Faltan el usuario o el repositorio'); render(); return; }
   if (S.syncing) { S.again = true; return; }
   S.syncing = true;
   setStatus('busy', S.pending.length && S.cfg.token ? 'Guardando…' : 'Actualizando…');
   try {
     for (let intento = 0; ; intento++) {
       const remote = await fetchRemote();
+      if (remote.missing && !(S.pending.length && S.cfg.token)) throw msgErr(`Archivo «${S.cfg.path}» no encontrado`, 404);
       if (S.pending.length && S.cfg.token) {
         const sent = S.pending.slice();
         const merged = applyOps(remote.data, sent);
@@ -430,14 +453,20 @@ async function sync(){
   } catch (e) {
     S.online = false;
     const s = e.status;
-    if (s === 401) setStatus('err','Token no válido');
-    else if (s === 403 && !S.cfg.token) setStatus('err','Límite de GitHub, prueba luego');
-    else if (s === 403 || s === 404) setStatus('err', S.cfg.token ? 'Sin permiso de escritura' : 'Repositorio no encontrado');
-    else setStatus('err', S.pending.length ? `Sin conexión · ${S.pending.length} pendiente${S.pending.length>1?'s':''}` : 'Sin conexión');
+    let msg;
+    if (e.msg) msg = e.msg;
+    else if (s === 401) msg = 'Token no válido';
+    else if (s === 403 && !S.cfg.token) msg = 'Límite de GitHub, prueba luego';
+    else if (s === 403 || s === 404) msg = 'Sin permiso de escritura';
+    else if (s) msg = 'Error de GitHub (' + s + ')';
+    else if (e instanceof TypeError) msg = S.pending.length ? `Sin conexión · ${S.pending.length} pendiente${S.pending.length>1?'s':''}` : 'Sin conexión';
+    else msg = 'Archivo no válido';
+    setStatus('err', msg);
+    if (manual) toast('Error de sincronización: ' + msg);
   } finally {
     S.syncing = false;
     render();
-    if (S.again) { S.again = false; sync(); }
+    if (S.again) { S.again = false; sync(manual); }
   }
 }
 function describe(op){
@@ -494,7 +523,7 @@ function render(){
     if (k !== cur) { cur = k; html += `<div class="month"><span>${monthLabel(k)}</span><span>${(isIng?'+':'−') + fmtEur(groups[k])}</span></div>`; }
     html += `<button class="card${pendIds.has(r.id) ? ' pending' : ''}" data-id="${esc(r.id)}">
       <div class="info">
-        <div class="date">${fmtDate(r.fecha)}${isIng && r.focos ? `<span class="badge">${bulb}Focos</span>` : ''}</div>
+        <div class="date">${fmtDate(r.fecha)}${isIng && r.focos ? `<span class="badge" title="Focos" aria-label="Focos">${bulb}</span>` : ''}</div>
         ${r.notas ? `<div class="notes">${esc(r.notas)}</div>` : ''}
       </div>
       <div class="money ${isIng ? 'pos' : 'neg'}">${isIng ? '+' : '−'}${fmtEur(r.importe)}</div>
@@ -552,7 +581,7 @@ function openForm(rec){
   S.editing = rec || null;
   $('#formTitle').textContent = (rec ? 'Editar ' : 'Nuevo ') + (isIng ? 'ingreso' : 'gasto');
   $('#rowFocos').hidden = !isIng;
-  $('#fFecha').value = rec ? rec.fecha : today();
+  $('#fFecha').value = rec ? rec.fecha : today(); showFecha();
   $('#fFocos').checked = rec ? !!rec.focos : false;
   $('#fImporte').value = rec ? String(rec.importe).replace('.', ',') : '';
   $('#fNotas').value = rec ? rec.notas || '' : '';
@@ -592,6 +621,9 @@ $('#btnDelete').onclick = () => {
   hide(); toast(k[0].toUpperCase() + k.slice(1) + ' eliminado');
 };
 // Importe: solo números y una coma
+function showFecha(){ const v = $('#fFecha').value; $('#fFechaTxt').textContent = v ? v.split('-').reverse().join('/') : 'Elegir'; }
+$('#fFecha').addEventListener('input', showFecha);
+$('#fFecha').addEventListener('change', showFecha);
 $('#fImporte').addEventListener('input', e => {
   let v = e.target.value.replace('.', ',').replace(/[^\d,]/g,'');
   const i = v.indexOf(','); if (i >= 0) v = v.slice(0, i+1) + v.slice(i+1).replace(/,/g,'').slice(0,2);
@@ -609,10 +641,10 @@ $('#btnCfgSave').onclick = () => {
   S.cfg = { owner:$('#cOwner').value.trim(), repo:$('#cRepo').value.trim(), branch:$('#cBranch').value.trim() || 'datos',
             path:$('#cPath').value.trim() || 'Anexo.xlsx', token:$('#cToken').value.trim() };
   if (prev !== JSON.stringify([S.cfg.owner,S.cfg.repo,S.cfg.branch,S.cfg.path])) { S.base = {ingresos:[],gastos:[]}; S.sha = null; }
-  save(LS.cfg, S.cfg); hide(); toast('Ajustes guardados'); sync();
+  save(LS.cfg, S.cfg); hide(); toast('Ajustes guardados'); sync(true);
 };
 $('#btnExport').onclick = () => XLSX.writeFile(buildWB(view()), 'Anexo.xlsx');
-$('#btnSync').onclick = () => sync();
+$('#btnSync').onclick = () => sync(true);
 
 /* Apariencia */
 function applyTheme(t){
