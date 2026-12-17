@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Anexo">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#262626" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f7f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#202021" media="(prefers-color-scheme: dark)">
 <script>
 (function(){var t='auto';try{t=localStorage.getItem('anexo.theme')||'auto'}catch(e){}
 if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
@@ -33,14 +33,14 @@ if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
   :root:not([data-theme="light"]){
     --sheetBorder:.5px solid rgba(255,255,255,.22); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
     --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000;
-    --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:0 8px 30px rgba(0,0,0,.6);
+    --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:0 0 14px rgba(255,255,255,.10),0 0 2px rgba(255,255,255,.08);
     --head:rgba(44,44,46,.72); --cajaBg:#12301c; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
   }
 }
 :root[data-theme="dark"]{
   --sheetBorder:.5px solid rgba(255,255,255,.22); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
   --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000;
-  --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:0 8px 30px rgba(0,0,0,.6);
+  --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:0 0 14px rgba(255,255,255,.10),0 0 2px rgba(255,255,255,.08);
   --head:rgba(44,44,46,.72); --cajaBg:#12301c; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -280,7 +280,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 
 <script>
 'use strict';
-const VERSION = '1.1.8';
+const VERSION = '1.1.9';
 const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last' };
 const $ = s => document.querySelector(s);
@@ -574,8 +574,8 @@ function toast(msg){
   clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2200);
 }
 let openSheet = null;
-function show(el){ openSheet = el; $('#overlay').classList.add('on'); el.classList.add('on'); }
-function hide(){ if (!openSheet) return; openSheet.classList.remove('on'); $('#overlay').classList.remove('on'); openSheet = null; document.activeElement && document.activeElement.blur(); }
+function show(el){ openSheet = el; $('#overlay').classList.add('on'); el.classList.add('on'); if (window.setBarColor) setBarColor(); }
+function hide(){ if (!openSheet) return; openSheet.classList.remove('on'); $('#overlay').classList.remove('on'); openSheet = null; if (window.setBarColor) setBarColor(); document.activeElement && document.activeElement.blur(); }
 $('#overlay').onclick = hide;
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = hide);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
@@ -738,15 +738,19 @@ $('#btnExport').onclick = () => XLSX.writeFile(buildWB(view()), 'Anexo.xlsx');
 $('#btnSync').onclick = () => sync(true);
 
 /* Apariencia */
+// Color de la barra de estado (parte más alta del iPhone): igual que la cabecera, y oscurecido con las ventanas
+const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
+function isDark(){ const t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : darkMQ.matches; }
+function setBarColor(){
+  const dim = $('#overlay').classList.contains('on');
+  const c = isDark() ? (dim ? '#0d0d0e' : '#202021') : (dim ? '#686868' : '#f7f7f8');
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.removeAttribute('media'); m.setAttribute('content', c); });
+}
+if (darkMQ.addEventListener) darkMQ.addEventListener('change', setBarColor); else if (darkMQ.addListener) darkMQ.addListener(setBarColor);
 function applyTheme(t){
   const root = document.documentElement;
   if (t === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
-    if (!m.dataset.media) m.dataset.media = m.getAttribute('media') || '';
-    if (t === 'auto') m.setAttribute('media', m.dataset.media); else m.removeAttribute('media');
-    if (t !== 'auto') m.setAttribute('content', t === 'dark' ? '#262626' : '#ffffff');
-    else m.setAttribute('content', m.dataset.media.includes('dark') ? '#262626' : '#ffffff');
-  });
+  setBarColor();
   document.querySelectorAll('#segTheme button').forEach(b => b.classList.toggle('on', b.dataset.theme === t));
 }
 let theme = 'auto'; try { theme = localStorage.getItem('anexo.theme') || 'auto'; } catch(e) {}
