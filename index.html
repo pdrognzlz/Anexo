@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Anexo Miraflores</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Anexo">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{
+  --bg:#f2f2f7; --card:#fff; --card2:#f2f2f7; --text:#000; --muted:#6e6e73; --sep:rgba(60,60,67,.16);
+  --green:#1f9d48; --red:#e5352b; --accent:#30b350; --accentTxt:#fff;
+  --glass:rgba(255,255,255,.62); --glassBorder:rgba(255,255,255,.75); --glassShadow:0 8px 30px rgba(0,0,0,.12);
+  --head:rgba(242,242,247,.72);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
+    --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000;
+    --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:0 8px 30px rgba(0,0,0,.6);
+    --head:rgba(0,0,0,.72);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;overscroll-behavior-y:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+
+/* Cabecera fija con la caja */
+header{position:sticky;top:0;z-index:20;background:var(--head);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  padding-top:env(safe-area-inset-top);border-bottom:.5px solid var(--sep)}
+.top{display:flex;align-items:center;gap:10px;padding:10px 0 8px}
+.ttl{flex:1;min-width:0}
+.top h1{font-size:21px;font-weight:700;margin:0;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1 small{font-size:11px;font-weight:500;color:var(--muted);margin-left:6px}
+.status{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap;margin-top:1px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.dot.ok{background:var(--green)} .dot.busy{background:#ff9f0a;animation:pulse 1s infinite} .dot.err{background:var(--red)}
+@keyframes pulse{50%{opacity:.35}}
+.iconbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card2)}
+.iconbtn svg{width:19px;height:19px}
+.caja{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.caja .lbl{font-size:13px;color:var(--muted);font-weight:500}
+.caja .amt{font-size:34px;font-weight:700;letter-spacing:-.8px;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:2px}
+.caja .side{text-align:right;font-size:12.5px;color:var(--muted);line-height:1.55;font-variant-numeric:tabular-nums}
+.caja .side b{font-weight:600}
+.pos{color:var(--green)} .neg{color:var(--red)}
+
+/* Lista */
+main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
+.month{display:flex;justify-content:space-between;align-items:baseline;margin:20px 4px 8px;font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.month span:last-child{text-transform:none;font-weight:500;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border-radius:16px;padding:13px 16px;margin-bottom:8px;display:flex;gap:12px;align-items:center;width:100%;text-align:left;transition:transform .12s}
+.card:active{transform:scale(.985)}
+.card .info{flex:1;min-width:0}
+.card .date{font-size:16px;font-weight:600;text-transform:capitalize}
+.card .notes{font-size:13.5px;color:var(--muted);margin-top:3px;white-space:pre-wrap;word-break:break-word}
+.card .money{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card.pending{opacity:.7}
+.badge{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:600;padding:2px 7px 2px 5px;border-radius:20px;background:rgba(255,204,0,.2);color:#b38600;margin-left:6px;vertical-align:2px;text-transform:none}
+@media (prefers-color-scheme: dark){.badge{color:#ffd60a;background:rgba(255,214,10,.16)}}
+.badge svg{width:12px;height:12px}
+.empty{text-align:center;color:var(--muted);padding:60px 20px;font-size:15px}
+
+/* Barra de pestañas flotante (liquid glass) */
+.dock{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:30;display:flex;justify-content:center;gap:10px;pointer-events:none}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
+  border:.5px solid var(--glassBorder);box-shadow:var(--glassShadow);pointer-events:auto}
+.tabs{display:flex;padding:4px;border-radius:32px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 22px 6px;border-radius:26px;font-size:11px;font-weight:600;color:var(--muted);transition:background .2s,color .2s;min-width:96px}
+.tab svg{width:22px;height:22px}
+.tab.on{color:var(--text);background:rgba(127,127,127,.18)}
+.tab.on.t-ing{color:var(--green)} .tab.on.t-gas{color:var(--red)}
+.add{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;align-self:center}
+.add svg{width:26px;height:26px}
+
+/* Hoja / formulario */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-width:560px;margin:0 auto;background:var(--bg);border-radius:22px 22px 0 0;
+  padding:8px 16px calc(env(safe-area-inset-bottom) + 18px);transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);max-height:92vh;overflow-y:auto}
+.sheet.on{transform:none}
+@media (min-width:700px){.sheet{bottom:auto;top:50%;border-radius:22px;transform:translateY(-40%) scale(.96);opacity:0;pointer-events:none;transition:transform .25s,opacity .25s;padding-bottom:18px}
+  .sheet.on{transform:translateY(-50%);opacity:1;pointer-events:auto}}
+.grab{width:38px;height:5px;border-radius:3px;background:var(--sep);margin:0 auto 6px}
+.sheethead{display:flex;align-items:center;justify-content:space-between;padding:6px 0 12px}
+.sheethead h2{font-size:17px;margin:0;font-weight:600}
+.link{color:var(--accent);font-size:16px;font-weight:500;padding:6px 2px}
+.link.bold{font-weight:700}
+.link:disabled{opacity:.4}
+.group{background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.row{display:flex;align-items:center;gap:12px;padding:0 16px;min-height:50px;border-bottom:.5px solid var(--sep)}
+.row:last-child{border-bottom:0}
+.row label{font-size:16px;flex:0 0 auto}
+.row input,.row textarea{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:inherit;font-size:16px;text-align:right;outline:none;padding:13px 0}
+.row input[type=date]{-webkit-appearance:none;appearance:none;text-align:right;min-height:24px}
+.row input[type=date]::-webkit-date-and-time-value{text-align:right}
+.row.big input{font-size:22px;font-weight:600}
+.row.area{align-items:flex-start}
+.row.area label{padding-top:14px}
+.row textarea{text-align:left;resize:none;min-height:90px;padding:14px 0}
+.hint{font-size:12.5px;color:var(--muted);margin:-8px 6px 16px;line-height:1.45}
+.switch{position:relative;width:51px;height:31px;flex:0 0 auto;margin-left:auto}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch span{position:absolute;inset:0;border-radius:31px;background:rgba(120,120,128,.32);transition:background .2s}
+.switch span:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .2s}
+.switch input:checked+span{background:var(--accent)}
+.switch input:checked+span:after{transform:translateX(20px)}
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:16px;font-weight:600;text-align:center;background:var(--card);margin-bottom:10px}
+.btn.primary{background:var(--accent);color:var(--accentTxt)}
+.btn.danger{color:var(--red)}
+.ver{text-align:center;color:var(--muted);font-size:12px;margin:14px 0 4px}
+
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translate(-50%,-150%);z-index:80;padding:10px 16px;border-radius:20px;font-size:14px;font-weight:500;transition:transform .3s;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="ttl">
+        <h1>Anexo Miraflores<small id="verHead"></small></h1>
+        <div class="status" id="status"><span class="dot"></span><span>—</span></div>
+      </div>
+      <button class="iconbtn" id="btnSync" aria-label="Sincronizar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      </button>
+      <button class="iconbtn" id="btnCfg" aria-label="Ajustes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+    <div class="caja">
+      <div>
+        <div class="lbl">En caja</div>
+        <div class="amt" id="total">0,00 €</div>
+      </div>
+      <div class="side">
+        <div>Ingresos <b class="pos" id="sumIng">0,00 €</b></div>
+        <div>Gastos <b class="neg" id="sumGas">0,00 €</b></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="list"></main>
+
+<nav class="dock">
+  <div class="tabs glass">
+    <button class="tab t-ing on" data-tab="ingresos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16V8M8.5 11.5 12 8l3.5 3.5"/></svg>Ingresos
+    </button>
+    <button class="tab t-gas" data-tab="gastos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8.5 12.5 12 16l3.5-3.5"/></svg>Gastos
+    </button>
+  </div>
+  <button class="add glass" id="btnAdd" aria-label="Añadir">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- Formulario ingreso / gasto -->
+<section class="sheet" id="sheetForm" aria-modal="true" role="dialog">
+  <div class="grab"></div>
+  <div class="sheethead">
+    <button class="link" data-close>Cancelar</button>
+    <h2 id="formTitle">Nuevo ingreso</h2>
+    <button class="link bold" id="btnSave">Guardar</button>
+  </div>
+  <div class="group">
+    <div class="row"><label for="fFecha">Fecha</label><input type="date" id="fFecha" required></div>
+    <div class="row" id="rowFocos"><label for="fFocos">Focos</label><label class="switch"><input type="checkbox" id="fFocos"><span></span></label></div>
+    <div class="row big"><label for="fImporte">Importe</label><input id="fImporte" inputmode="decimal" placeholder="0,00 €" autocomplete="off"></div>
+  </div>
+  <div class="group">
+    <div class="row area"><label for="fNotas">Notas</label><textarea id="fNotas" placeholder="Observaciones (opcional)"></textarea></div>
+  </div>
+  <button class="btn danger" id="btnDelete" hidden>Eliminar</button>
+</section>
+
+<!-- Ajustes de sincronización -->
+<section class="sheet" id="sheetCfg" aria-modal="true" role="dialog">
+  <div class="grab"></div>
+  <div class="sheethead">
+    <button class="link" data-close>Cerrar</button>
+    <h2>Ajustes</h2>
+    <button class="link bold" id="btnCfgSave">Guardar</button>
+  </div>
+  <div class="group">
+    <div class="row"><label for="cOwner">Usuario</label><input id="cOwner" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="usuario de GitHub"></div>
+    <div class="row"><label for="cRepo">Repositorio</label><input id="cRepo" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="anexo"></div>
+    <div class="row"><label for="cBranch">Rama de datos</label><input id="cBranch" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="datos"></div>
+    <div class="row"><label for="cPath">Archivo</label><input id="cPath" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Anexo.xlsx"></div>
+  </div>
+  <div class="group">
+    <div class="row"><label for="cToken">Token</label><input id="cToken" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…"></div>
+  </div>
+  <p class="hint">Sin token la app funciona en modo solo lectura (útil para compartirla con el equipo). Con token puedes añadir, editar y eliminar. El token solo se guarda en este dispositivo.</p>
+  <button class="btn" id="btnExport">Descargar Excel</button>
+  <div class="ver" id="verCfg"></div>
+</section>
+
+<div class="toast glass" id="toast"></div>
+
+<script>
+'use strict';
+const VERSION = '1.0';
+const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha' };
+const $ = s => document.querySelector(s);
+const eur = new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
+const fmtEur = n => eur.format(n || 0);
+
+function load(k, def){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; }catch(e){ return def; } }
+function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+/* ---------- Estado ---------- */
+const S = {
+  cfg: Object.assign({owner:'',repo:'',branch:'datos',path:'Anexo.xlsx',token:''}, load(LS.cfg,{})),
+  base: load(LS.base, {ingresos:[],gastos:[]}),   // último contenido leído de GitHub
+  pending: load(LS.pend, []),                       // cambios aún no subidos
+  sha: load(LS.sha, null),
+  tab: 'ingresos', editing: null, syncing: false, online: null
+};
+// Autorrellena usuario/repositorio si se abre desde GitHub Pages
+if (!S.cfg.owner && location.hostname.endsWith('.github.io')) {
+  S.cfg.owner = location.hostname.split('.')[0];
+  const seg = location.pathname.split('/').filter(Boolean)[0];
+  S.cfg.repo = (seg && !seg.includes('.')) ? seg : location.hostname;
+  save(LS.cfg, S.cfg);
+}
+
+function applyOps(data, ops){
+  const d = { ingresos:[...(data.ingresos||[])], gastos:[...(data.gastos||[])] };
+  for (const op of ops) {
+    const list = d[op.kind].filter(r => r.id !== op.id);
+    if (op.type === 'upsert') list.push(op.rec);
+    d[op.kind] = list;
+  }
+  return d;
+}
+const view = () => applyOps(S.base, S.pending);
+const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+
+/* ---------- Excel ---------- */
+const EPOCH = Date.UTC(1899,11,30);
+const isoToSerial = iso => { const [y,m,d] = iso.split('-').map(Number); return (Date.UTC(y,m-1,d) - EPOCH) / 864e5; };
+const pad = n => String(n).padStart(2,'0');
+function toISO(v){
+  if (v == null || v === '') return null;
+  if (typeof v === 'number') { const d = new Date(EPOCH + Math.round(v) * 864e5); return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`; }
+  if (v instanceof Date) return `${v.getFullYear()}-${pad(v.getMonth()+1)}-${pad(v.getDate())}`;
+  const s = String(v).trim(); let m;
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return `${m[1]}-${pad(m[2])}-${pad(m[3])}`;
+  if ((m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/))) return `${m[3].length===2?'20'+m[3]:m[3]}-${pad(m[2])}-${pad(m[1])}`;
+  return null;
+}
+const toNum = v => { if (v == null || v === '') return 0; if (typeof v === 'number') return v; const n = parseFloat(String(v).replace(/[€\s]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.')); return isNaN(n) ? 0 : n; };
+const toBool = v => v === true || v === 1 || /^(true|s[ií]|x|1|verdadero)$/i.test(String(v ?? '').trim());
+const r2 = n => Math.round(n * 100) / 100;
+const norm = s => String(s ?? '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+function readSheet(wb, name, kind){
+  const key = wb.SheetNames.find(n => norm(n) === name);
+  if (!key) return [];
+  const rows = XLSX.utils.sheet_to_json(wb.Sheets[key], {header:1, raw:true, defval:null});
+  if (!rows.length) return [];
+  const h = rows[0].map(norm);
+  const col = (...names) => h.findIndex(x => names.some(n => x.startsWith(n)));
+  const cF = col('fecha'), cFo = col('foco'), cI = col('importe'), cN = col('nota','observ'), cId = col('id');
+  const out = [];
+  rows.slice(1).forEach((r, i) => {
+    const fecha = toISO(r[cF]);
+    if (!fecha) return;
+    const rec = { id: (cId >= 0 && r[cId]) ? String(r[cId]) : `${kind[0]}x${fecha}-${i}`, fecha,
+                  importe: r2(Math.abs(toNum(r[cI]))), notas: cN >= 0 && r[cN] != null ? String(r[cN]).trim() : '' };
+    if (kind === 'ingresos') rec.focos = cFo >= 0 ? toBool(r[cFo]) : false;
+    out.push(rec);
+  });
+  return out;
+}
+const parseWB = wb => ({ ingresos: readSheet(wb,'ingresos','ingresos'), gastos: readSheet(wb,'gastos','gastos') });
+
+const sortAsc = list => [...list].sort((a,b) => a.fecha.localeCompare(b.fecha) || a.id.localeCompare(b.id));
+function sheetFrom(head, rows, dateCol, moneyCol, widths){
+  const ws = XLSX.utils.aoa_to_sheet([head, ...rows]);
+  for (let i = 1; i <= rows.length; i++) {
+    const a = ws[XLSX.utils.encode_cell({r:i,c:dateCol})]; if (a) a.z = 'dd/mm/yyyy';
+    const b = ws[XLSX.utils.encode_cell({r:i,c:moneyCol})]; if (b) b.z = '#,##0.00 €';
+  }
+  ws['!cols'] = widths.map(w => ({wch:w}));
+  return ws;
+}
+function buildWB(d){
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, sheetFrom(['Fecha','Focos','Importe','Notas','ID'],
+    sortAsc(d.ingresos).map(r => [isoToSerial(r.fecha), !!r.focos, r.importe, r.notas || '', r.id]), 0, 2, [12,8,11,48,10]), 'Ingresos');
+  XLSX.utils.book_append_sheet(wb, sheetFrom(['Fecha','Importe','Notas','ID'],
+    sortAsc(d.gastos).map(r => [isoToSerial(r.fecha), r.importe, r.notas || '', r.id]), 0, 1, [12,11,48,10]), 'Gastos');
+  const t = totals(d);
+  const res = XLSX.utils.aoa_to_sheet([['Concepto','Importe'],
+    ['Total ingresos',{t:'n',f:'SUM(Ingresos!C:C)',v:t.ing,z:'#,##0.00 €'}],
+    ['Total gastos',{t:'n',f:'SUM(Gastos!B:B)',v:t.gas,z:'#,##0.00 €'}],
+    ['En caja',{t:'n',f:'B2-B3',v:t.caja,z:'#,##0.00 €'}]]);
+  res['!cols'] = [{wch:16},{wch:12}];
+  XLSX.utils.book_append_sheet(wb, res, 'Resumen');
+  return wb;
+}
+
+/* ---------- GitHub ---------- */
+const configured = () => S.cfg.owner && S.cfg.repo;
+function apiUrl(){
+  const p = S.cfg.path.split('/').map(encodeURIComponent).join('/');
+  return `https://api.github.com/repos/${encodeURIComponent(S.cfg.owner)}/${encodeURIComponent(S.cfg.repo)}/contents/${p}`;
+}
+function headers(extra){
+  const h = Object.assign({'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}, extra);
+  if (S.cfg.token) h.Authorization = 'Bearer ' + S.cfg.token.trim();
+  return h;
+}
+async function fetchRemote(){
+  const url = apiUrl() + '?ref=' + encodeURIComponent(S.cfg.branch) + '&t=' + Date.now();
+  const res = await fetch(url, {headers: headers(), cache:'no-store'});
+  if (res.status === 404) return { data:{ingresos:[],gastos:[]}, sha:null, missing:true };
+  if (!res.ok) throw httpErr(res);
+  const j = await res.json();
+  let wb;
+  if (j.content) wb = XLSX.read(j.content.replace(/\s/g,''), {type:'base64'});
+  else { // archivos grandes: descarga en bruto
+    const raw = await fetch(url, {headers: headers({'Accept':'application/vnd.github.raw'}), cache:'no-store'});
+    if (!raw.ok) throw httpErr(raw);
+    wb = XLSX.read(await raw.arrayBuffer(), {type:'array'});
+  }
+  return { data: parseWB(wb), sha: j.sha };
+}
+async function putRemote(data, sha, msg){
+  const body = { message: msg, branch: S.cfg.branch, content: XLSX.write(buildWB(data), {type:'base64', bookType:'xlsx'}) };
+  if (sha) body.sha = sha;
+  const res = await fetch(apiUrl(), {method:'PUT', headers: headers({'Content-Type':'application/json'}), body: JSON.stringify(body)});
+  if (!res.ok) throw httpErr(res);
+  return (await res.json()).content.sha;
+}
+function httpErr(res){ const e = new Error('HTTP ' + res.status); e.status = res.status; return e; }
+
+async function sync(){
+  if (!configured()) { setStatus('err','Configura GitHub'); render(); return; }
+  if (S.syncing) { S.again = true; return; }
+  S.syncing = true;
+  setStatus('busy', S.pending.length && S.cfg.token ? 'Guardando…' : 'Actualizando…');
+  try {
+    for (let intento = 0; ; intento++) {
+      const remote = await fetchRemote();
+      if (S.pending.length && S.cfg.token) {
+        const sent = S.pending.slice();
+        const merged = applyOps(remote.data, sent);
+        const desc = sent.length === 1 ? describe(sent[0]) : `${sent.length} cambios`;
+        try {
+          S.sha = await putRemote(merged, remote.sha, `Anexo: ${desc}`);
+        } catch (e) {
+          if ((e.status === 409 || e.status === 422) && intento < 3) continue; // otro dispositivo guardó a la vez
+          throw e;
+        }
+        S.base = merged;
+        S.pending = S.pending.slice(sent.length);
+      } else {
+        S.base = remote.data; S.sha = remote.sha;
+      }
+      break;
+    }
+    save(LS.base, S.base); save(LS.pend, S.pending); save(LS.sha, S.sha);
+    S.online = true;
+    statusIdle();
+  } catch (e) {
+    S.online = false;
+    const s = e.status;
+    if (s === 401) setStatus('err','Token no válido');
+    else if (s === 403 && !S.cfg.token) setStatus('err','Límite de GitHub, prueba luego');
+    else if (s === 403 || s === 404) setStatus('err', S.cfg.token ? 'Sin permiso de escritura' : 'Repositorio no encontrado');
+    else setStatus('err', S.pending.length ? `Sin conexión · ${S.pending.length} pendiente${S.pending.length>1?'s':''}` : 'Sin conexión');
+  } finally {
+    S.syncing = false;
+    render();
+    if (S.again) { S.again = false; sync(); }
+  }
+}
+function describe(op){
+  const k = op.kind === 'ingresos' ? 'ingreso' : 'gasto';
+  const f = (op.rec || {}).fecha || '';
+  return op.type === 'delete' ? `elimina ${k}` : `${k} ${f} ${fmtEur(op.rec.importe)}`;
+}
+function statusIdle(){
+  if (!S.cfg.token) setStatus('ok','Solo lectura');
+  else if (S.pending.length) setStatus('err',`${S.pending.length} pendiente${S.pending.length>1?'s':''}`);
+  else setStatus('ok','Sincronizado');
+}
+function setStatus(kind, text){
+  $('#status').innerHTML = `<span class="dot ${kind}"></span><span>${text}</span>`;
+}
+
+/* ---------- Render ---------- */
+function totals(d){
+  const ing = r2(d.ingresos.reduce((s,r) => s + r.importe, 0));
+  const gas = r2(d.gastos.reduce((s,r) => s + r.importe, 0));
+  return { ing, gas, caja: r2(ing - gas) };
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bulb = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>';
+function fmtDate(iso){
+  const [y,m,d] = iso.split('-').map(Number);
+  return new Date(y, m-1, d).toLocaleDateString('es-ES', {weekday:'short', day:'numeric', month:'short', year:'numeric'}).replace(/\./g,'');
+}
+function monthLabel(key){
+  const [y,m] = key.split('-').map(Number);
+  return new Date(y, m-1, 1).toLocaleDateString('es-ES', {month:'long', year:'numeric'});
+}
+function render(){
+  const d = view(), t = totals(d);
+  const tot = $('#total');
+  tot.textContent = fmtEur(t.caja);
+  tot.className = 'amt ' + (t.caja < 0 ? 'neg' : '');
+  $('#sumIng').textContent = fmtEur(t.ing);
+  $('#sumGas').textContent = fmtEur(t.gas);
+
+  const pendIds = new Set(S.pending.map(o => o.id));
+  const isIng = S.tab === 'ingresos';
+  const list = [...d[S.tab]].sort((a,b) => b.fecha.localeCompare(a.fecha) || b.id.localeCompare(a.id));
+  if (!list.length) {
+    $('#list').innerHTML = `<div class="empty">${isIng ? 'Aún no hay ingresos.' : 'Aún no hay gastos.'}<br>Pulsa <b>+</b> para añadir uno.</div>`;
+    return;
+  }
+  let html = '', cur = null, groups = {};
+  for (const r of list) { const k = r.fecha.slice(0,7); groups[k] = (groups[k] || 0) + r.importe; }
+  for (const r of list) {
+    const k = r.fecha.slice(0,7);
+    if (k !== cur) { cur = k; html += `<div class="month"><span>${monthLabel(k)}</span><span>${(isIng?'+':'−') + fmtEur(groups[k])}</span></div>`; }
+    html += `<button class="card${pendIds.has(r.id) ? ' pending' : ''}" data-id="${esc(r.id)}">
+      <div class="info">
+        <div class="date">${fmtDate(r.fecha)}${isIng && r.focos ? `<span class="badge">${bulb}Focos</span>` : ''}</div>
+        ${r.notas ? `<div class="notes">${esc(r.notas)}</div>` : ''}
+      </div>
+      <div class="money ${isIng ? 'pos' : 'neg'}">${isIng ? '+' : '−'}${fmtEur(r.importe)}</div>
+    </button>`;
+  }
+  $('#list').innerHTML = html;
+}
+
+/* ---------- UI ---------- */
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2200);
+}
+let openSheet = null;
+function show(el){ openSheet = el; $('#overlay').classList.add('on'); el.classList.add('on'); }
+function hide(){ if (!openSheet) return; openSheet.classList.remove('on'); $('#overlay').classList.remove('on'); openSheet = null; document.activeElement && document.activeElement.blur(); }
+$('#overlay').onclick = hide;
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = hide);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  S.tab = b.dataset.tab;
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+  render(); window.scrollTo({top:0});
+});
+
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+function canWrite(){
+  if (!S.cfg.token) { toast('Añade tu token en Ajustes para poder editar'); return false; }
+  return true;
+}
+function openForm(rec){
+  if (!canWrite()) return;
+  const isIng = S.tab === 'ingresos';
+  S.editing = rec || null;
+  $('#formTitle').textContent = (rec ? 'Editar ' : 'Nuevo ') + (isIng ? 'ingreso' : 'gasto');
+  $('#rowFocos').hidden = !isIng;
+  $('#fFecha').value = rec ? rec.fecha : today();
+  $('#fFocos').checked = rec ? !!rec.focos : false;
+  $('#fImporte').value = rec ? String(rec.importe).replace('.', ',') : '';
+  $('#fNotas').value = rec ? rec.notas || '' : '';
+  $('#btnDelete').hidden = !rec;
+  show($('#sheetForm'));
+}
+$('#btnAdd').onclick = () => openForm(null);
+$('#list').onclick = e => {
+  const c = e.target.closest('.card'); if (!c) return;
+  const rec = view()[S.tab].find(r => r.id === c.dataset.id);
+  if (rec) openForm(rec);
+};
+function queue(op){
+  S.pending.push(op); save(LS.pend, S.pending);
+  render(); sync();
+}
+$('#btnSave').onclick = () => {
+  const isIng = S.tab === 'ingresos';
+  const fecha = $('#fFecha').value;
+  const txt = $('#fImporte').value.trim();
+  const importe = r2(Math.abs(toNum(txt)));
+  if (!fecha) return toast('Indica la fecha');
+  if (!txt || isNaN(parseFloat(txt.replace(',','.')))) return toast('Indica el importe');
+  if (!isIng && importe <= 0) return toast('El importe debe ser mayor que 0');
+  const rec = { id: S.editing ? S.editing.id : newId(isIng ? 'i' : 'g'), fecha, importe, notas: $('#fNotas').value.trim() };
+  if (isIng) rec.focos = $('#fFocos').checked;
+  queue({ type:'upsert', kind:S.tab, id:rec.id, rec });
+  hide();
+  toast(S.editing ? 'Cambios guardados' : (isIng ? 'Ingreso añadido' : 'Gasto añadido'));
+};
+$('#btnDelete').onclick = () => {
+  const rec = S.editing; if (!rec) return;
+  const k = S.tab === 'ingresos' ? 'ingreso' : 'gasto';
+  if (!confirm(`¿Eliminar este ${k} de ${fmtEur(rec.importe)} (${fmtDate(rec.fecha)})?`)) return;
+  queue({ type:'delete', kind:S.tab, id:rec.id, rec:{fecha:rec.fecha, importe:rec.importe} });
+  hide(); toast(k[0].toUpperCase() + k.slice(1) + ' eliminado');
+};
+// Importe: solo números y una coma
+$('#fImporte').addEventListener('input', e => {
+  let v = e.target.value.replace('.', ',').replace(/[^\d,]/g,'');
+  const i = v.indexOf(','); if (i >= 0) v = v.slice(0, i+1) + v.slice(i+1).replace(/,/g,'').slice(0,2);
+  e.target.value = v;
+});
+
+/* Ajustes */
+$('#btnCfg').onclick = () => {
+  $('#cOwner').value = S.cfg.owner; $('#cRepo').value = S.cfg.repo;
+  $('#cBranch').value = S.cfg.branch; $('#cPath').value = S.cfg.path; $('#cToken').value = S.cfg.token;
+  show($('#sheetCfg'));
+};
+$('#btnCfgSave').onclick = () => {
+  const prev = JSON.stringify([S.cfg.owner,S.cfg.repo,S.cfg.branch,S.cfg.path]);
+  S.cfg = { owner:$('#cOwner').value.trim(), repo:$('#cRepo').value.trim(), branch:$('#cBranch').value.trim() || 'datos',
+            path:$('#cPath').value.trim() || 'Anexo.xlsx', token:$('#cToken').value.trim() };
+  if (prev !== JSON.stringify([S.cfg.owner,S.cfg.repo,S.cfg.branch,S.cfg.path])) { S.base = {ingresos:[],gastos:[]}; S.sha = null; }
+  save(LS.cfg, S.cfg); hide(); toast('Ajustes guardados'); sync();
+};
+$('#btnExport').onclick = () => XLSX.writeFile(buildWB(view()), 'Anexo.xlsx');
+$('#btnSync').onclick = () => sync();
+$('#verHead').textContent = 'v' + VERSION;
+$('#verCfg').textContent = 'Anexo Miraflores · versión ' + VERSION;
+
+/* Arranque */
+render();
+if (S.cfg.token) statusIdle(); else setStatus('ok','Solo lectura');
+sync();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); });
+window.addEventListener('online', () => sync());
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
