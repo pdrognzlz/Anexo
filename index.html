@@ -33,14 +33,14 @@ if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
   :root:not([data-theme="light"]){
     --sheetBorder:.5px solid rgba(255,255,255,.22); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
     --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000;
-    --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:0 0 14px rgba(255,255,255,.10),0 0 2px rgba(255,255,255,.08);
+    --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:inset 0 0 10px rgba(255,255,255,.09),0 8px 26px rgba(0,0,0,.7);
     --head:rgba(44,44,46,.72); --cajaBg:#12301c; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
   }
 }
 :root[data-theme="dark"]{
   --sheetBorder:.5px solid rgba(255,255,255,.22); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
   --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000;
-  --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:0 0 14px rgba(255,255,255,.10),0 0 2px rgba(255,255,255,.08);
+  --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:inset 0 0 10px rgba(255,255,255,.09),0 8px 26px rgba(0,0,0,.7);
   --head:rgba(44,44,46,.72); --cajaBg:#12301c; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -115,7 +115,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .tab.on.t-ing{color:var(--green)} .tab.on.t-gas{color:var(--red)} .tab.on.t-can{color:#ff9500}
 .add{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;align-self:center}
 .add svg{width:26px;height:26px}
-.add.glass{background:var(--green);color:#fff;border-color:transparent}
+.add.glass{background:var(--green);color:#fff;border-color:transparent;box-shadow:none}
 .add.glass.gas{background:var(--red)}
 .add.glass.can{background:#ff9500}
 
@@ -280,7 +280,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 
 <script>
 'use strict';
-const VERSION = '1.1.9';
+const VERSION = '1.2.0';
 const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last' };
 const $ = s => document.querySelector(s);
