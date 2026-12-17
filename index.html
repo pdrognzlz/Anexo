@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Anexo">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#262626" media="(prefers-color-scheme: dark)">
 <script>
 (function(){var t='auto';try{t=localStorage.getItem('anexo.theme')||'auto'}catch(e){}
 if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
@@ -21,10 +21,10 @@ if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
 <style>
 :root{
   color-scheme:light dark;
-  --bg:#f2f2f7; --card:#fff; --card2:#f2f2f7; --text:#000; --muted:#6e6e73; --sep:rgba(60,60,67,.16);
+  --bg:#e9e9ee; --card:#fff; --card2:#e5e5ea; --iconBorder:rgba(0,0,0,.12); --cajaBorder:rgba(31,157,72,.35); --text:#000; --muted:#6e6e73; --sep:rgba(60,60,67,.16);
   --green:#1f9d48; --red:#e5352b; --accent:#30b350; --accentTxt:#fff;
   --glass:rgba(255,255,255,.62); --glassBorder:rgba(255,255,255,.75); --glassShadow:0 0 18px rgba(0,0,0,.16),0 0 3px rgba(0,0,0,.08);
-  --head:rgba(242,242,247,.72); --cajaBg:#dcf2e2;
+  --head:rgba(255,255,255,.62); --cajaBg:#dcf2e2;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 :root[data-theme="light"]{color-scheme:light}
@@ -34,14 +34,14 @@ if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
     --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
     --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000;
     --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:0 8px 30px rgba(0,0,0,.6);
-    --head:rgba(0,0,0,.72); --cajaBg:#12301c;
+    --head:rgba(44,44,46,.72); --cajaBg:#12301c; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
   }
 }
 :root[data-theme="dark"]{
   --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
   --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000;
   --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:0 8px 30px rgba(0,0,0,.6);
-  --head:rgba(0,0,0,.72); --cajaBg:#12301c;
+  --head:rgba(44,44,46,.72); --cajaBg:#12301c; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -52,7 +52,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* Cabecera fija con la caja */
 header{position:sticky;top:0;z-index:20;background:var(--head);
-  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
   padding-top:env(safe-area-inset-top);border-bottom:.5px solid var(--sep)}
 .top{display:flex;align-items:center;gap:10px;padding:10px 0 8px}
 .ttl{flex:1;min-width:0}
@@ -62,9 +62,9 @@ header{position:sticky;top:0;z-index:20;background:var(--head);
 .dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
 .dot.ok{background:var(--green)} .dot.busy{background:#ff9f0a;animation:pulse 1s infinite} .dot.err{background:var(--red)}
 @keyframes pulse{50%{opacity:.35}}
-.iconbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card2)}
+.iconbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:.5px solid var(--iconBorder)}
 .iconbtn svg{width:19px;height:19px}
-.caja{background:var(--cajaBg);border-radius:18px;padding:14px 16px;margin-bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.caja{background:var(--cajaBg);border:1px solid var(--cajaBorder);border-radius:18px;padding:14px 16px;margin-bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .caja .lbl{font-size:13px;color:var(--muted);font-weight:500}
 .caja .amt{font-size:34px;font-weight:700;letter-spacing:-.8px;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:2px}
 .caja .side{text-align:right;font-size:12.5px;color:var(--muted);line-height:1.55;font-variant-numeric:tabular-nums}
@@ -72,35 +72,37 @@ header{position:sticky;top:0;z-index:20;background:var(--head);
 .pos{color:var(--green)} .neg{color:var(--red)}
 
 /* Lista */
-main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
+main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 @media (pointer:coarse) and (max-width:1024px){
   html,body{height:100%;overflow:hidden}
   header{position:fixed;left:0;right:0;top:0}
-  #scroller{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-top:var(--headH,190px)}
+  #scroller{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-top:calc(var(--headH,190px) + 4px)}
 }
 .month{display:flex;justify-content:space-between;align-items:baseline;margin:20px 4px 8px;font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
 .month span:last-child{text-transform:none;font-weight:500;font-variant-numeric:tabular-nums}
 .card{background:var(--card);border-radius:16px;padding:13px 16px;margin-bottom:8px;display:flex;gap:12px;align-items:center;width:100%;text-align:left;transition:transform .12s}
 .card:active{transform:scale(.985)}
 .card .info{flex:1;min-width:0}
-.card .date{font-size:16px;font-weight:600;text-transform:capitalize}
-.card .notes{font-size:13.5px;color:var(--muted);margin-top:3px;white-space:pre-wrap;word-break:break-word}
+.card .date{font-size:16px;font-weight:600}
+.card .notes{font-size:13.5px;color:var(--muted);margin-top:6px;padding-top:5px;border-top:.5px solid var(--sep);white-space:pre-wrap;word-break:break-word}
 .card .money{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .card.pending{opacity:.7}
 .badge{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:600;padding:2px 7px 2px 5px;border-radius:20px;background:rgba(255,204,0,.2);color:#b38600;margin-left:6px;vertical-align:2px;text-transform:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .badge{color:#ffd60a;background:rgba(255,214,10,.16)}}
 :root[data-theme="dark"] .badge{color:#ffd60a;background:rgba(255,214,10,.16)}
 .badge svg{width:12px;height:12px}
+.more{margin:14px 0 0}
 .empty{text-align:center;color:var(--muted);padding:60px 20px;font-size:15px}
 
 /* Barra de pestañas flotante (liquid glass) */
 .dock{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:30;display:flex;justify-content:center;gap:10px;pointer-events:none}
 .glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
   border:.5px solid var(--glassBorder);box-shadow:var(--glassShadow);pointer-events:auto}
-.tabs{display:flex;padding:4px;border-radius:32px}
-.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 22px 6px;border-radius:26px;font-size:11px;font-weight:600;color:var(--muted);transition:background .2s,color .2s;min-width:96px}
+.tabs{display:flex;padding:4px;border-radius:32px;position:relative}
+.pill{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:26px;background:rgba(127,127,127,.18);pointer-events:none}
+.tab{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 22px 6px;border-radius:26px;font-size:11px;font-weight:600;color:var(--muted);transition:background .2s,color .2s;min-width:96px}
 .tab svg{width:22px;height:22px}
-.tab.on{color:var(--text);background:rgba(127,127,127,.18)}
+.tab.on{color:var(--text)}
 .tab.on.t-ing{color:var(--green)} .tab.on.t-gas{color:var(--red)}
 .add{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;align-self:center}
 .add svg{width:26px;height:26px}
@@ -189,6 +191,7 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 
 <nav class="dock">
   <div class="tabs glass">
+    <span class="pill" id="pill"></span>
     <button class="tab t-ing on" data-tab="ingresos">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16V8M8.5 11.5 12 8l3.5 3.5"/></svg>Ingresos
     </button>
@@ -248,7 +251,7 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
     <div class="row"><label for="cToken">Token</label><input id="cToken" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…"></div>
   </div>
   <p class="hint">Sin token la app funciona en modo solo lectura (útil para compartirla con el equipo). Con token puedes añadir, editar y eliminar. El token solo se guarda en este dispositivo.</p>
-  <button class="btn" id="btnExport">Descargar Excel</button>
+  <button class="btn primary" id="btnExport">Descargar Excel</button>
   <div class="ver" id="verCfg"></div>
 </section>
 
@@ -256,7 +259,8 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 
 <script>
 'use strict';
-const VERSION = '1.1.1';
+const VERSION = '1.1.2';
+const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last' };
 const $ = s => document.querySelector(s);
 const eur = new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
@@ -272,7 +276,7 @@ const S = {
   pending: load(LS.pend, []),                       // cambios aún no subidos
   sha: load(LS.sha, null),
   lastSync: load(LS.last, null),
-  tab: 'ingresos', editing: null, syncing: false, online: null
+  tab: 'ingresos', limit: {}, editing: null, syncing: false, online: null
 };
 // Autorrellena usuario/repositorio si se abre desde GitHub Pages
 if (!S.cfg.owner && location.hostname.endsWith('.github.io')) {
@@ -460,7 +464,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const bulb = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>';
 function fmtDate(iso){
   const [y,m,d] = iso.split('-').map(Number);
-  return new Date(y, m-1, d).toLocaleDateString('es-ES', {weekday:'short', day:'numeric', month:'short', year:'numeric'}).replace(/\./g,'');
+  const wd = new Date(y, m-1, d).toLocaleDateString('es-ES', {weekday:'long'});
+  return `${wd[0].toUpperCase() + wd.slice(1)}, ${pad(d)}/${pad(m)}/${y}`;
 }
 function monthLabel(key){
   const [y,m] = key.split('-').map(Number);
@@ -483,7 +488,8 @@ function render(){
   }
   let html = '', cur = null, groups = {};
   for (const r of list) { const k = r.fecha.slice(0,7); groups[k] = (groups[k] || 0) + r.importe; }
-  for (const r of list) {
+  const limit = S.limit[S.tab] || PAGE;
+  for (const r of list.slice(0, limit)) {
     const k = r.fecha.slice(0,7);
     if (k !== cur) { cur = k; html += `<div class="month"><span>${monthLabel(k)}</span><span>${(isIng?'+':'−') + fmtEur(groups[k])}</span></div>`; }
     html += `<button class="card${pendIds.has(r.id) ? ' pending' : ''}" data-id="${esc(r.id)}">
@@ -493,6 +499,10 @@ function render(){
       </div>
       <div class="money ${isIng ? 'pos' : 'neg'}">${isIng ? '+' : '−'}${fmtEur(r.importe)}</div>
     </button>`;
+  }
+  if (list.length > limit) {
+    const rest = list.length - limit;
+    html += `<button class="btn more" id="btnMore">Mostrar más (${rest} restante${rest > 1 ? 's' : ''})</button>`;
   }
   $('#list').innerHTML = html;
 }
@@ -509,9 +519,24 @@ $('#overlay').onclick = hide;
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = hide);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
 
+function placePill(animate){
+  const pill = $('#pill'), on = document.querySelector('.tab.on');
+  const to = { l: on.offsetLeft, w: on.offsetWidth };
+  const from = { l: pill.offsetLeft, w: pill.offsetWidth };
+  pill.style.left = to.l + 'px'; pill.style.width = to.w + 'px';
+  if (!animate || !pill.animate || !from.w || from.l === to.l) return;
+  const l = Math.min(from.l, to.l), r = Math.max(from.l + from.w, to.l + to.w);
+  pill.animate([
+    { left: from.l + 'px', width: from.w + 'px' },
+    { left: l + 'px', width: (r - l) + 'px', offset: .45 },
+    { left: to.l + 'px', width: to.w + 'px' }
+  ], { duration: 420, easing: 'cubic-bezier(.3,.7,.2,1)' });
+}
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
-  S.tab = b.dataset.tab;
+  if (S.tab === b.dataset.tab) return;
+  S.tab = b.dataset.tab; S.limit = {};
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+  placePill(true);
   render(); window.scrollTo({top:0}); $('#scroller').scrollTop = 0;
   $('#btnAdd').classList.toggle('gas', S.tab === 'gastos');
 });
@@ -536,6 +561,7 @@ function openForm(rec){
 }
 $('#btnAdd').onclick = () => openForm(null);
 $('#list').onclick = e => {
+  if (e.target.closest('#btnMore')) { S.limit[S.tab] = (S.limit[S.tab] || PAGE) + PAGE; render(); return; }
   const c = e.target.closest('.card'); if (!c) return;
   const rec = view()[S.tab].find(r => r.id === c.dataset.id);
   if (rec) openForm(rec);
@@ -595,8 +621,8 @@ function applyTheme(t){
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
     if (!m.dataset.media) m.dataset.media = m.getAttribute('media') || '';
     if (t === 'auto') m.setAttribute('media', m.dataset.media); else m.removeAttribute('media');
-    if (t !== 'auto') m.setAttribute('content', t === 'dark' ? '#000000' : '#f2f2f7');
-    else m.setAttribute('content', m.dataset.media.includes('dark') ? '#000000' : '#f2f2f7');
+    if (t !== 'auto') m.setAttribute('content', t === 'dark' ? '#262626' : '#ffffff');
+    else m.setAttribute('content', m.dataset.media.includes('dark') ? '#262626' : '#ffffff');
   });
   document.querySelectorAll('#segTheme button').forEach(b => b.classList.toggle('on', b.dataset.theme === t));
 }
@@ -614,7 +640,10 @@ $('#verCfg').textContent = 'Anexo Miraflores · versión ' + VERSION;
 const head = document.querySelector('header');
 const setHeadH = () => document.documentElement.style.setProperty('--headH', head.offsetHeight + 'px');
 setHeadH();
-if (window.ResizeObserver) new ResizeObserver(setHeadH).observe(head); else window.addEventListener('resize', setHeadH);
+if (window.ResizeObserver) new ResizeObserver(setHeadH).observe(head, {box:'border-box'});
+['resize','orientationchange','load','pageshow'].forEach(ev => window.addEventListener(ev, () => { setHeadH(); placePill(false); }));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { setHeadH(); placePill(false); });
+placePill(false);
 
 /* Arranque */
 render();
