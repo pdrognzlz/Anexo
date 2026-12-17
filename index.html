@@ -23,8 +23,8 @@ if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
   color-scheme:light dark;
   --bg:#f2f2f7; --card:#fff; --card2:#f2f2f7; --text:#000; --muted:#6e6e73; --sep:rgba(60,60,67,.16);
   --green:#1f9d48; --red:#e5352b; --accent:#30b350; --accentTxt:#fff;
-  --glass:rgba(255,255,255,.62); --glassBorder:rgba(255,255,255,.75); --glassShadow:0 8px 30px rgba(0,0,0,.12);
-  --head:rgba(242,242,247,.72);
+  --glass:rgba(255,255,255,.62); --glassBorder:rgba(255,255,255,.75); --glassShadow:0 0 18px rgba(0,0,0,.16),0 0 3px rgba(0,0,0,.08);
+  --head:rgba(242,242,247,.72); --cajaBg:#dcf2e2;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 :root[data-theme="light"]{color-scheme:light}
@@ -34,14 +34,14 @@ if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
     --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
     --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000;
     --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:0 8px 30px rgba(0,0,0,.6);
-    --head:rgba(0,0,0,.72);
+    --head:rgba(0,0,0,.72); --cajaBg:#12301c;
   }
 }
 :root[data-theme="dark"]{
   --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
   --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000;
   --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:0 8px 30px rgba(0,0,0,.6);
-  --head:rgba(0,0,0,.72);
+  --head:rgba(0,0,0,.72); --cajaBg:#12301c;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -64,7 +64,7 @@ header{position:sticky;top:0;z-index:20;background:var(--head);
 @keyframes pulse{50%{opacity:.35}}
 .iconbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card2)}
 .iconbtn svg{width:19px;height:19px}
-.caja{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.caja{background:var(--cajaBg);border-radius:18px;padding:14px 16px;margin-bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .caja .lbl{font-size:13px;color:var(--muted);font-weight:500}
 .caja .amt{font-size:34px;font-weight:700;letter-spacing:-.8px;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:2px}
 .caja .side{text-align:right;font-size:12.5px;color:var(--muted);line-height:1.55;font-variant-numeric:tabular-nums}
@@ -73,6 +73,11 @@ header{position:sticky;top:0;z-index:20;background:var(--head);
 
 /* Lista */
 main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
+@media (pointer:coarse) and (max-width:1024px){
+  html,body{height:100%;overflow:hidden}
+  header{position:fixed;left:0;right:0;top:0}
+  #scroller{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-top:var(--headH,190px)}
+}
 .month{display:flex;justify-content:space-between;align-items:baseline;margin:20px 4px 8px;font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
 .month span:last-child{text-transform:none;font-weight:500;font-variant-numeric:tabular-nums}
 .card{background:var(--card);border-radius:16px;padding:13px 16px;margin-bottom:8px;display:flex;gap:12px;align-items:center;width:100%;text-align:left;transition:transform .12s}
@@ -99,6 +104,8 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .tab.on.t-ing{color:var(--green)} .tab.on.t-gas{color:var(--red)}
 .add{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;align-self:center}
 .add svg{width:26px;height:26px}
+.add.glass{background:var(--green);color:#fff;border-color:transparent}
+.add.glass.gas{background:var(--red)}
 
 /* Hoja / formulario */
 .overlay{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s}
@@ -137,14 +144,16 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .btn.danger{color:var(--red)}
 .sec{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.2px;margin:8px 16px 7px}
 .seg{display:flex;background:rgba(120,120,128,.16);border-radius:10px;padding:2px;margin-bottom:16px}
+.seg+.hint{margin-top:-8px}
 .seg button{flex:1;padding:8px 4px;border-radius:8px;font-size:14px;font-weight:500;color:var(--text);transition:background .2s}
 .seg button.on{background:var(--card);font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 :root[data-theme="dark"] .seg button.on{background:#48484a}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg button.on{background:#48484a}}
 .ver{text-align:center;color:var(--muted);font-size:12px;margin:14px 0 4px}
 
-.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translate(-50%,-150%);z-index:80;padding:10px 16px;border-radius:20px;font-size:14px;font-weight:500;transition:transform .3s;max-width:90vw;text-align:center}
-.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translate(-50%,-16px);z-index:80;padding:10px 16px;border-radius:20px;font-size:14px;font-weight:500;max-width:90vw;text-align:center;
+  opacity:0;visibility:hidden;pointer-events:none;transition:transform .3s,opacity .3s,visibility 0s .3s}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .3s,opacity .3s,visibility 0s}
 </style>
 </head>
 <body>
@@ -176,7 +185,7 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
   </div>
 </header>
 
-<main class="wrap" id="list"></main>
+<div id="scroller"><main class="wrap" id="list"></main></div>
 
 <nav class="dock">
   <div class="tabs glass">
@@ -208,7 +217,7 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
     <div class="row big"><label for="fImporte">Importe</label><input id="fImporte" inputmode="decimal" placeholder="0,00 €" autocomplete="off"></div>
   </div>
   <div class="group">
-    <div class="row area"><label for="fNotas">Notas</label><textarea id="fNotas" placeholder="Observaciones (opcional)"></textarea></div>
+    <div class="row area"><label for="fNotas">Notas:</label><textarea id="fNotas" placeholder="Observaciones (opcional)"></textarea></div>
   </div>
   <button class="btn danger" id="btnDelete" hidden>Eliminar</button>
 </section>
@@ -221,7 +230,14 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
     <h2>Ajustes</h2>
     <button class="link bold" id="btnCfgSave">Guardar</button>
   </div>
-  <div class="sec">Sincronización con GitHub</div>
+  <div class="sec">Apariencia</div>
+  <div class="seg" id="segTheme">
+    <button data-theme="light">Claro</button>
+    <button data-theme="dark">Oscuro</button>
+    <button data-theme="auto">Automático</button>
+  </div>
+  <p class="hint">Automático sigue la configuración del dispositivo.</p>
+  <div class="sec" style="margin-top:22px">Sincronización con GitHub</div>
   <div class="group">
     <div class="row"><label for="cOwner">Usuario</label><input id="cOwner" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="usuario de GitHub"></div>
     <div class="row"><label for="cRepo">Repositorio</label><input id="cRepo" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="anexo"></div>
@@ -233,12 +249,6 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
   </div>
   <p class="hint">Sin token la app funciona en modo solo lectura (útil para compartirla con el equipo). Con token puedes añadir, editar y eliminar. El token solo se guarda en este dispositivo.</p>
   <button class="btn" id="btnExport">Descargar Excel</button>
-  <div class="sec" style="margin-top:22px">Apariencia</div>
-  <div class="seg" id="segTheme">
-    <button data-theme="auto">Automático</button>
-    <button data-theme="light">Claro</button>
-    <button data-theme="dark">Oscuro</button>
-  </div>
   <div class="ver" id="verCfg"></div>
 </section>
 
@@ -246,8 +256,8 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 
 <script>
 'use strict';
-const VERSION = '1.1';
-const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha' };
+const VERSION = '1.1.1';
+const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last' };
 const $ = s => document.querySelector(s);
 const eur = new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
 const fmtEur = n => eur.format(n || 0);
@@ -261,6 +271,7 @@ const S = {
   base: load(LS.base, {ingresos:[],gastos:[]}),   // último contenido leído de GitHub
   pending: load(LS.pend, []),                       // cambios aún no subidos
   sha: load(LS.sha, null),
+  lastSync: load(LS.last, null),
   tab: 'ingresos', editing: null, syncing: false, online: null
 };
 // Autorrellena usuario/repositorio si se abre desde GitHub Pages
@@ -410,6 +421,7 @@ async function sync(){
     }
     save(LS.base, S.base); save(LS.pend, S.pending); save(LS.sha, S.sha);
     S.online = true;
+    S.lastSync = Date.now(); save(LS.last, S.lastSync);
     statusIdle();
   } catch (e) {
     S.online = false;
@@ -432,7 +444,7 @@ function describe(op){
 function statusIdle(){
   if (!S.cfg.token) setStatus('ok','Solo lectura');
   else if (S.pending.length) setStatus('err',`${S.pending.length} pendiente${S.pending.length>1?'s':''}`);
-  else setStatus('ok','Sincronizado');
+  else setStatus('ok', S.lastSync ? 'Sincronizado: ' + new Date(S.lastSync).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}) : 'Sincronizado');
 }
 function setStatus(kind, text){
   $('#status').innerHTML = `<span class="dot ${kind}"></span><span>${text}</span>`;
@@ -500,7 +512,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   S.tab = b.dataset.tab;
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
-  render(); window.scrollTo({top:0});
+  render(); window.scrollTo({top:0}); $('#scroller').scrollTop = 0;
+  $('#btnAdd').classList.toggle('gas', S.tab === 'gastos');
 });
 
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
@@ -596,6 +609,12 @@ document.querySelectorAll('#segTheme button').forEach(b => b.onclick = () => {
 });
 $('#verHead').textContent = 'v' + VERSION;
 $('#verCfg').textContent = 'Anexo Miraflores · versión ' + VERSION;
+
+/* Altura de la cabecera (para el contenido en móvil) */
+const head = document.querySelector('header');
+const setHeadH = () => document.documentElement.style.setProperty('--headH', head.offsetHeight + 'px');
+setHeadH();
+if (window.ResizeObserver) new ResizeObserver(setHeadH).observe(head); else window.addEventListener('resize', setHeadH);
 
 /* Arranque */
 render();
