@@ -76,7 +76,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 @media (pointer:coarse) and (max-width:1024px){
   html,body{height:100%;overflow:hidden}
   header{position:fixed;left:0;right:0;top:0}
-  .dock{bottom:calc(env(safe-area-inset-bottom) + 2px)}
+  .dock{bottom:max(6px, calc(env(safe-area-inset-bottom) - 23px))}
   #scroller{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-top:calc(var(--headH,190px) + 4px)}
 }
 .month{display:flex;justify-content:space-between;align-items:baseline;margin:20px 4px 8px;font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
@@ -282,7 +282,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 
 <script>
 'use strict';
-const VERSION = '1.2.4';
+const VERSION = '1.2.5';
 const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last' };
 const $ = s => document.querySelector(s);
