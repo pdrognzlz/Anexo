@@ -47,6 +47,11 @@ if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
 body{min-height:100vh;overscroll-behavior-y:none}
+/* Escritorio: reserva siempre el hueco de la barra de desplazamiento para que nada se mueva al cambiar de pestaña */
+@media not all and (pointer:coarse){
+  html{overflow-y:scroll}
+  @supports (scrollbar-gutter:stable){ html{overflow-y:auto;scrollbar-gutter:stable} }
+}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 
@@ -79,6 +84,9 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
   html,body{height:100%;overflow:hidden}
   header{position:fixed;left:0;right:0;top:0}
   #scroller{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-top:calc(var(--headH,190px) + 4px)}
+  /* sin barras de desplazamiento en móvil */
+  html,body,#scroller,.sheet,textarea{scrollbar-width:none;-ms-overflow-style:none}
+  html::-webkit-scrollbar,body::-webkit-scrollbar,#scroller::-webkit-scrollbar,.sheet::-webkit-scrollbar,textarea::-webkit-scrollbar{display:none;width:0;height:0}
 }
 .month{display:flex;justify-content:space-between;align-items:baseline;margin:20px 4px 8px;font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
 .month span:last-child{text-transform:none;font-weight:500;font-variant-numeric:tabular-nums}
@@ -282,7 +290,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 
 <script>
 'use strict';
-const VERSION = '1.0.0';
+const VERSION = '1.0.2';
 const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last' };
 const $ = s => document.querySelector(s);
