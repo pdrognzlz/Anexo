@@ -24,7 +24,7 @@ if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
   --sheetBorder:0; --sheetGlow:none; --dimBg:rgba(0,0,0,.58); --bg:#e9e9ee; --card:#fff; --iconBg:#e5e5ea; --iconBorder:rgba(0,0,0,.12); --cajaBorder:rgba(31,157,72,.35); --text:#000; --muted:#6e6e73; --sep:rgba(60,60,67,.16);
   --green:#1f9d48; --red:#e5352b; --accent:#30b350; --accentTxt:#fff;
   --glass:rgba(255,255,255,.62); --glassBorder:rgba(255,255,255,.75); --glassShadow:0 0 18px rgba(0,0,0,.16),0 0 3px rgba(0,0,0,.08); --tabsBorder:#fff; --tabsBW:2px; --tabsGlow:inset 0 0 8px rgba(255,255,255,.95),;
-  --head:rgba(255,255,255,.62); --cajaBg:#dcf2e2; --searchBg:rgba(118,118,128,.14); --searchBg2:#e9e9ee;
+  --head:rgba(255,255,255,.62); --cajaBg:#dcf2e2; --searchBg:rgba(118,118,128,.14);
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 :root[data-theme="light"]{color-scheme:light}
@@ -34,14 +34,14 @@ if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
     --sheetBorder:.5px solid rgba(255,255,255,.22); --dimBg:rgba(255,255,255,.14); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
     --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000;
     --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:inset 0 0 10px rgba(255,255,255,.09),0 8px 26px rgba(0,0,0,.7); --tabsBorder:rgba(255,255,255,.28); --tabsBW:1px; --tabsGlow:0 0 0 transparent,;
-    --head:rgba(44,44,46,.72); --cajaBg:#12301c; --searchBg:rgba(118,118,128,.24); --searchBg2:#1c1c1e; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
+    --head:rgba(44,44,46,.72); --cajaBg:#12301c; --searchBg:rgba(118,118,128,.24); --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
   }
 }
 :root[data-theme="dark"]{
   --sheetBorder:.5px solid rgba(255,255,255,.22); --dimBg:rgba(255,255,255,.14); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
   --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000;
   --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:inset 0 0 10px rgba(255,255,255,.09),0 8px 26px rgba(0,0,0,.7); --tabsBorder:rgba(255,255,255,.28); --tabsBW:1px; --tabsGlow:0 0 0 transparent,;
-  --head:rgba(44,44,46,.72); --cajaBg:#12301c; --searchBg:rgba(118,118,128,.24); --searchBg2:#1c1c1e; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
+  --head:rgba(44,44,46,.72); --cajaBg:#12301c; --searchBg:rgba(118,118,128,.24); --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -49,8 +49,6 @@ html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font
 /* Comportamiento nativo: sin selección ni menú de pulsación larga en la interfaz, sin retardo de doble toque */
 header,.dock,.card,.month,.sheethead,.sec,.seg,.row label,.btn,.toast{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button,label,input,textarea{touch-action:manipulation}
-.iconbtn,.tab,.link,.btn,.seg button,.add{transition:opacity .15s}
-.iconbtn:active,.tab:active,.link:active,.btn:active,.seg button:active,.add:active{opacity:.6}
 body{min-height:100vh;overscroll-behavior-y:none}
 /* Escritorio: reserva siempre el hueco de la barra de desplazamiento para que nada se mueva al cambiar de pestaña */
 @media not all and (pointer:coarse){
@@ -133,7 +131,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .tabs{display:flex;padding:4px;border-radius:32px;position:relative}
 .tabs.glass{border:var(--tabsBW,1px) solid var(--tabsBorder);box-shadow:var(--tabsGlow) var(--glassShadow)}
 .pill{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:26px;background:rgba(127,127,127,.18);pointer-events:none}
-.tab{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 14px 6px;border-radius:26px;font-size:11px;font-weight:600;color:var(--text);transition:background .2s,color .2s,opacity .15s;min-width:80px}
+.tab{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 14px 6px;border-radius:26px;font-size:11px;font-weight:600;color:var(--text);transition:background .2s,color .2s;min-width:80px}
 .tab svg{width:22px;height:22px}
 .tab.on.t-ing{color:var(--green)} .tab.on.t-gas{color:var(--red)} .tab.on.t-can{color:#ff9500}
 .add{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;align-self:center}
@@ -190,7 +188,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .sec{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.2px;margin:8px 16px 7px}
 .seg{display:flex;background:rgba(120,120,128,.16);border-radius:10px;padding:2px;margin-bottom:16px}
 .seg+.hint{margin-top:-8px}
-.seg button{flex:1;padding:8px 4px;border-radius:8px;font-size:14px;font-weight:500;color:var(--text);transition:background .2s,opacity .15s}
+.seg button{flex:1;padding:8px 4px;border-radius:8px;font-size:14px;font-weight:500;color:var(--text);transition:background .2s}
 .seg button.on{background:var(--card);font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 :root[data-theme="dark"] .seg button.on{background:#48484a}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg button.on{background:#48484a}}
@@ -199,6 +197,68 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translate(-50%,-16px);z-index:80;padding:10px 16px;border-radius:20px;font-size:14px;font-weight:500;max-width:90vw;text-align:center;
   opacity:0;visibility:hidden;pointer-events:none;transition:transform .3s,opacity .3s,visibility 0s .3s}
 .toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .3s,opacity .3s,visibility 0s}
+
+/* =========================================================================
+   BOTONES ESTILO iOS 27 (cristal): píldora, borde fino, bisel y sombra suave
+   (mismo estilo que la app Cargas)
+   ========================================================================= */
+:root{
+  --gN:linear-gradient(180deg,#fff 0%,#f7f7f9 100%);
+  --gNsh:inset 0 0 0 1px rgba(0,0,0,.11),inset 0 1.5px 0 rgba(255,255,255,1),inset 0 -1.5px 2px rgba(0,0,0,.045),0 4px 14px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05);
+  --gCsh:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1.5px 1px rgba(255,255,255,.42),inset 0 -2px 4px rgba(0,0,0,.12),0 5px 16px rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.08);
+  --gPill:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 1px rgba(0,0,0,.05);
+  --press:rgba(0,0,0,.1); --hov:rgba(0,0,0,.05); --ease:cubic-bezier(.22,1,.36,1);
+}
+:root[data-theme="dark"]{
+  --gN:linear-gradient(180deg,#262626 0%,#202020 100%);
+  --gNsh:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.1),0 2px 10px rgba(0,0,0,.45);
+  --gCsh:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.14),0 2px 10px rgba(0,0,0,.35);
+  --gPill:inset 0 0 0 .5px rgba(255,255,255,.04),inset 0 1px 2px rgba(0,0,0,.5);
+  --press:rgba(255,255,255,.14); --hov:rgba(255,255,255,.07); --tabsBorder:rgba(255,255,255,.14);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --gN:linear-gradient(180deg,#262626 0%,#202020 100%);
+  --gNsh:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.1),0 2px 10px rgba(0,0,0,.45);
+  --gCsh:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.14),0 2px 10px rgba(0,0,0,.35);
+  --gPill:inset 0 0 0 .5px rgba(255,255,255,.04),inset 0 1px 2px rgba(0,0,0,.5);
+  --press:rgba(255,255,255,.14); --hov:rgba(255,255,255,.07); --tabsBorder:rgba(255,255,255,.14);
+}}
+/* Forma de píldora */
+.btn,.seg,.seg button,.link{border-radius:999px!important}
+/* Botones neutros (blancos en claro, grafito en oscuro) */
+html .btn:not(.primary):not(.danger),html .iconbtn,html .link{background-color:transparent!important;background:var(--gN)!important;box-shadow:var(--gNsh)!important;border:0!important}
+/* Botones de color (verde Descargar Excel, rojo Eliminar, +) */
+html .btn.primary,html .btn.danger{box-shadow:var(--gCsh)!important;border:0}
+html .add.glass{box-shadow:var(--gCsh)!important;border:0}
+/* Cancelar / Guardar de las ventanas: píldoras compactas */
+.sheethead .link{padding:7px 14px;font-size:15px}
+/* Selector de apariencia: segmento activo con bisel */
+.seg{box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+html .seg button.on{box-shadow:var(--gNsh)!important;background:var(--gN)!important}
+/* Al pulsar: el color cambia (más oscuro en claro, más claro en oscuro) y se hunde un poco, como en iOS */
+:is(button,[role="button"]):not(:disabled):not(.tab):not(.card):active{background-image:linear-gradient(var(--press),var(--press))!important;transition:none!important}
+html body :is(.btn:not(.primary):not(.danger),.iconbtn,.link,.seg button.on):active{background:linear-gradient(var(--press),var(--press)),var(--gN)!important}
+:is(.btn,.iconbtn,.add,.link):active{transform:scale(.96)}
+.btn,.iconbtn,.link,.add{transition:transform .25s var(--ease),background .2s}
+/* Barra de pestañas con borde, bisel y selector con relieve */
+:root:not([data-theme="dark"]) .tabs.glass{box-shadow:0 0 0 .5px rgba(0,0,0,.14),inset 0 1.5px 0 rgba(255,255,255,1),inset 0 -1.5px 3px rgba(0,0,0,.04),0 8px 26px rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.06)}
+:root[data-theme="dark"] .tabs.glass{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.1),0 10px 30px rgba(0,0,0,.7)!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tabs.glass{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.1),0 10px 30px rgba(0,0,0,.7)!important}}
+.pill{box-shadow:var(--gPill)}
+:root[data-theme="dark"] .pill{background:rgba(0,0,0,.62)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pill{background:rgba(0,0,0,.62)}}
+/* Botón de borrar del buscador (como en iOS) */
+#qClear{width:18px;height:18px;border-radius:50%;background:rgba(120,120,128,.24);opacity:1;position:relative;margin-right:-2px;animation:qcIn .18s ease-out}
+#qClear::before{content:"";position:absolute;inset:-12px}
+#qClear svg{width:12px;height:12px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round}
+@keyframes qcIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+/* Escritorio: al pasar el cursor el botón cambia un poco de color; al pulsar, el efecto de pulsación */
+@media (hover:hover) and (pointer:fine){
+  :is(button,[role="button"]):not(:disabled){cursor:pointer}
+  :is(button,[role="button"]):not(:disabled):not(.tab):not(.card):not(:active):hover{background-image:linear-gradient(var(--hov),var(--hov))!important}
+  html body :is(.btn:not(.primary):not(.danger),.iconbtn,.link,.seg button.on):not(:active):hover{background:linear-gradient(var(--hov),var(--hov)),var(--gN)!important}
+  .tab.t-ing:not(.on):hover{color:var(--green)} .tab.t-gas:not(.on):hover{color:var(--red)} .tab.t-can:not(.on):hover{color:#ff9500}
+}
 </style>
 </head>
 <body>
@@ -234,7 +294,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Buscar por fecha, importe, notas..." aria-label="Buscar">
-    <button id="qClear" aria-label="Borrar búsqueda" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="var(--searchBg2)" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button id="qClear" aria-label="Borrar búsqueda" hidden><svg viewBox="0 0 16 16"><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6"/></svg></button>
   </div>
   <div id="list"></div>
 </main></div>
@@ -312,7 +372,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 
 <script>
 'use strict';
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last' };
 const $ = s => document.querySelector(s);
