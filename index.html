@@ -24,7 +24,7 @@ if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
   --sheetBorder:0; --sheetGlow:none; --dimBg:rgba(0,0,0,.58); --bg:#e9e9ee; --card:#fff; --iconBg:#e5e5ea; --iconBorder:rgba(0,0,0,.12); --cajaBorder:rgba(31,157,72,.35); --text:#000; --muted:#6e6e73; --sep:rgba(60,60,67,.16);
   --green:#1f9d48; --red:#e5352b; --accent:#30b350; --accentTxt:#fff;
   --glass:rgba(255,255,255,.62); --glassBorder:rgba(255,255,255,.75); --glassShadow:0 0 18px rgba(0,0,0,.16),0 0 3px rgba(0,0,0,.08); --tabsBorder:#fff; --tabsBW:2px; --tabsGlow:inset 0 0 8px rgba(255,255,255,.95),;
-  --head:rgba(255,255,255,.62); --cajaBg:#dcf2e2;
+  --head:rgba(255,255,255,.62); --cajaBg:#dcf2e2; --searchBg:rgba(118,118,128,.14); --searchBg2:#e9e9ee;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 :root[data-theme="light"]{color-scheme:light}
@@ -34,14 +34,14 @@ if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
     --sheetBorder:.5px solid rgba(255,255,255,.22); --dimBg:rgba(255,255,255,.14); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
     --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000;
     --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:inset 0 0 10px rgba(255,255,255,.09),0 8px 26px rgba(0,0,0,.7); --tabsBorder:rgba(255,255,255,.28); --tabsBW:1px; --tabsGlow:0 0 0 transparent,;
-    --head:rgba(44,44,46,.72); --cajaBg:#12301c; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
+    --head:rgba(44,44,46,.72); --cajaBg:#12301c; --searchBg:rgba(118,118,128,.24); --searchBg2:#1c1c1e; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
   }
 }
 :root[data-theme="dark"]{
   --sheetBorder:.5px solid rgba(255,255,255,.22); --dimBg:rgba(255,255,255,.14); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
   --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000;
   --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:inset 0 0 10px rgba(255,255,255,.09),0 8px 26px rgba(0,0,0,.7); --tabsBorder:rgba(255,255,255,.28); --tabsBW:1px; --tabsGlow:0 0 0 transparent,;
-  --head:rgba(44,44,46,.72); --cajaBg:#12301c; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
+  --head:rgba(44,44,46,.72); --cajaBg:#12301c; --searchBg:rgba(118,118,128,.24); --searchBg2:#1c1c1e; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -114,6 +114,14 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .lblicon{display:inline-flex;align-items:center;gap:6px}
 .lblicon .badge{margin-left:0;vertical-align:0}
 .more{margin:14px 0 0}
+.search{display:flex;align-items:center;gap:6px;margin:14px 0 0;padding:0 8px 0 10px;height:38px;border-radius:12px;background:var(--searchBg);color:var(--muted)}
+.search>svg{width:17px;height:17px;flex:0 0 auto}
+.search input{flex:1;min-width:0;height:100%;border:0;background:transparent;color:var(--text);font:inherit;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--muted)}
+.search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+#qClear{width:22px;height:22px;display:grid;place-items:center;color:var(--muted);opacity:.7}
+#qClear svg{width:17px;height:17px}
+.sres{margin:14px 4px -8px;font-size:13px;color:var(--muted)}
 .empty{text-align:center;color:var(--muted);padding:60px 20px;font-size:15px}
 
 /* Barra de pestañas flotante (liquid glass) */
@@ -221,7 +229,14 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
   </div>
 </header>
 
-<div id="scroller"><main class="wrap" id="list"></main></div>
+<div id="scroller"><main class="wrap" id="main">
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Buscar por fecha, importe, notas..." aria-label="Buscar">
+    <button id="qClear" aria-label="Borrar búsqueda" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="var(--searchBg2)" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div id="list"></div>
+</main></div>
 
 <nav class="dock">
   <div class="tabs glass">
@@ -296,7 +311,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 
 <script>
 'use strict';
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last' };
 const $ = s => document.querySelector(s);
@@ -313,7 +328,7 @@ const S = {
   pending: load(LS.pend, []),                       // cambios aún no subidos
   sha: load(LS.sha, null),
   lastSync: load(LS.last, null),
-  tab: 'ingresos', limit: {}, editing: null, syncing: false, again: false
+  tab: 'ingresos', limit: {}, q: '', editing: null, syncing: false, again: false
 };
 // Autorrellena usuario/repositorio si se abre desde GitHub Pages
 if (!S.cfg.owner && location.hostname.endsWith('.github.io')) {
@@ -537,6 +552,35 @@ function monthLabel(key){
   const [y,m] = key.split('-').map(Number);
   return new Date(y, m-1, 1).toLocaleDateString('es-ES', {month:'long', year:'numeric'});
 }
+/* ---------- Búsqueda ---------- */
+// Texto en el que se busca: fecha en varios formatos, día de la semana, mes, notas y "focos"
+function haystack(r, kind){
+  const [y,m,d] = r.fecha.split('-'), dt = new Date(+y, m-1, +d);
+  const parts = [`${d}/${m}/${y}`, `${+d}/${+m}/${y}`, r.fecha,
+    dt.toLocaleDateString('es-ES',{weekday:'long'}), dt.toLocaleDateString('es-ES',{month:'long'}), r.notas || ''];
+  if (kind === 'ingresos' && r.focos) parts.push('focos');
+  if (kind === 'cancelaciones') parts.push('se cancelo el pase cancelacion');
+  return norm(parts.join(' '));
+}
+function matches(r, kind, terms){
+  let hs = null;
+  return terms.every(t0 => {
+    const t = t0.replace(/€/g, '');
+    if (!t) return true;
+    if (/^\d+([.,]\d{0,2})?$/.test(t)) {                 // número: importe, día, mes o año
+      const tn = t.replace('.', ',');
+      if (r.importe != null && r.importe.toFixed(2).replace('.', ',').startsWith(tn)) return true;
+      if (!/[.,]/.test(t)) {
+        const [y,m,d] = r.fecha.split('-'), v = +t;
+        if (t.length <= 2 && (+d === v || +m === v)) return true;
+        if (t.length >= 3 && y.startsWith(t)) return true;
+      }
+      return false;
+    }
+    return (hs ??= haystack(r, kind)).includes(t);
+  });
+}
+
 function render(){
   const d = view(), t = totals(d);
   const tot = $('#total');
@@ -547,13 +591,23 @@ function render(){
 
   const pendIds = new Set(S.pending.map(o => o.id));
   const isIng = S.tab === 'ingresos', isCan = S.tab === 'cancelaciones';
-  const list = [...(d[S.tab] || [])].sort((a,b) => b.fecha.localeCompare(a.fecha) || b.id.localeCompare(a.id));
+  const all = [...(d[S.tab] || [])].sort((a,b) => b.fecha.localeCompare(a.fecha) || b.id.localeCompare(a.id));
+  const terms = norm(S.q).split(/\s+/).filter(Boolean);
+  const list = terms.length ? all.filter(r => matches(r, S.tab, terms)) : all;
   openSw = null;
-  if (!list.length) {
+  if (!all.length) {
     $('#list').innerHTML = `<div class="empty">${KINDS[S.tab].empty}<br>Pulsa <b>+</b> para añadir ${KINDS[S.tab].fem ? 'una' : 'uno'}.</div>`;
     return;
   }
+  if (!list.length) {
+    $('#list').innerHTML = `<div class="empty">Sin resultados para «${esc(S.q.trim())}».</div>`;
+    return;
+  }
   let html = '', cur = null, groups = {};
+  if (terms.length) {
+    const n = list.length, sum = isCan ? 0 : list.reduce((a,r) => a + r.importe, 0);
+    html += `<div class="sres">${n} resultado${n > 1 ? 's' : ''}${isCan ? '' : ' · ' + (isIng ? '+' : '−') + fmtEur(sum)}</div>`;
+  }
   for (const r of list) { const k = r.fecha.slice(0,7); groups[k] = (groups[k] || 0) + (isCan ? 1 : r.importe); }
   const trash = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
   const limit = S.limit[S.tab] || PAGE;
@@ -648,7 +702,7 @@ function placePill(animate){
 }
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   if (S.tab === b.dataset.tab) return;
-  S.tab = b.dataset.tab; S.limit = {};
+  S.tab = b.dataset.tab; S.limit = {}; S.q = ''; $('#q').value = ''; $('#qClear').hidden = true;
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
   placePill(true);
   render(); window.scrollTo({top:0}); $('#scroller').scrollTop = 0;
@@ -776,6 +830,19 @@ $('#fImporte').addEventListener('input', e => {
   const i = v.indexOf(','); if (i >= 0) v = v.slice(0, i+1) + v.slice(i+1).replace(/,/g,'').slice(0,2);
   e.target.value = v;
 });
+
+/* Buscador */
+let qTimer;
+$('#q').addEventListener('input', () => {
+  $('#qClear').hidden = !$('#q').value;
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => { S.q = $('#q').value; S.limit = {}; render(); }, 120);
+});
+$('#q').addEventListener('keydown', e => {
+  if (e.key === 'Enter') $('#q').blur();
+  if (e.key === 'Escape') { $('#q').value = ''; $('#q').dispatchEvent(new Event('input')); }
+});
+$('#qClear').onclick = () => { $('#q').value = ''; $('#qClear').hidden = true; S.q = ''; S.limit = {}; render(); $('#q').focus(); };
 
 /* Ajustes */
 $('#btnCfg').onclick = () => {
