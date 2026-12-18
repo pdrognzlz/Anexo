@@ -143,6 +143,8 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .sheethead h2{font-size:17px;margin:0;font-weight:600}
 .link{color:var(--accent);font-size:16px;font-weight:500;padding:6px 2px}
 .link.bold{font-weight:700}
+#sheetForm.k-gas .link{color:var(--red)}
+#sheetForm.k-can .link{color:#ff9500}
 .group{background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:16px}
 .row{display:flex;align-items:center;gap:12px;padding:0 16px;min-height:50px;border-bottom:.5px solid var(--sep)}
 .row:last-child{border-bottom:0}
@@ -290,7 +292,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 
 <script>
 'use strict';
-const VERSION = '1.0.2';
+const VERSION = '1.0.3';
 const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last' };
 const $ = s => document.querySelector(s);
@@ -661,6 +663,8 @@ function openForm(rec){
   $('#formTitle').textContent = (rec ? 'Editar ' : K.nuevo + ' ') + K.one;
   $('#rowFocos').hidden = !isIng;
   $('#rowImporte').hidden = S.tab === 'cancelaciones';
+  $('#sheetForm').classList.toggle('k-gas', S.tab === 'gastos');
+  $('#sheetForm').classList.toggle('k-can', S.tab === 'cancelaciones');
   $('#fFecha').value = rec ? rec.fecha : today(); showFecha();
   $('#fFocos').checked = rec ? !!rec.focos : false;
   $('#fImporte').value = rec ? String(rec.importe).replace('.', ',') : '';
