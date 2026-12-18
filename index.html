@@ -21,7 +21,7 @@ if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
 <style>
 :root{
   color-scheme:light dark;
-  --sheetBorder:0; --sheetGlow:none; --bg:#e9e9ee; --card:#fff; --card2:#e5e5ea; --iconBg:#e5e5ea; --iconBorder:rgba(0,0,0,.12); --cajaBorder:rgba(31,157,72,.35); --text:#000; --muted:#6e6e73; --sep:rgba(60,60,67,.16);
+  --sheetBorder:0; --sheetGlow:none; --dimBg:rgba(0,0,0,.58); --bg:#e9e9ee; --card:#fff; --card2:#e5e5ea; --iconBg:#e5e5ea; --iconBorder:rgba(0,0,0,.12); --cajaBorder:rgba(31,157,72,.35); --text:#000; --muted:#6e6e73; --sep:rgba(60,60,67,.16);
   --green:#1f9d48; --red:#e5352b; --accent:#30b350; --accentTxt:#fff;
   --glass:rgba(255,255,255,.62); --glassBorder:rgba(255,255,255,.75); --glassShadow:0 0 18px rgba(0,0,0,.16),0 0 3px rgba(0,0,0,.08); --tabsBorder:#fff; --tabsGlow:inset 0 0 8px rgba(255,255,255,.95),;
   --head:rgba(255,255,255,.62); --cajaBg:#dcf2e2;
@@ -31,14 +31,14 @@ if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
 :root[data-theme="dark"]{color-scheme:dark}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --sheetBorder:.5px solid rgba(255,255,255,.22); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
+    --sheetBorder:.5px solid rgba(255,255,255,.22); --dimBg:rgba(255,255,255,.14); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
     --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000;
     --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:inset 0 0 10px rgba(255,255,255,.09),0 8px 26px rgba(0,0,0,.7); --tabsBorder:rgba(255,255,255,.28); --tabsGlow:0 0 0 transparent,;
     --head:rgba(44,44,46,.72); --cajaBg:#12301c; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
   }
 }
 :root[data-theme="dark"]{
-  --sheetBorder:.5px solid rgba(255,255,255,.22); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
+  --sheetBorder:.5px solid rgba(255,255,255,.22); --dimBg:rgba(255,255,255,.14); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
   --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000;
   --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:inset 0 0 10px rgba(255,255,255,.09),0 8px 26px rgba(0,0,0,.7); --tabsBorder:rgba(255,255,255,.28); --tabsGlow:0 0 0 transparent,;
   --head:rgba(44,44,46,.72); --cajaBg:#12301c; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
@@ -121,7 +121,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .add.glass.can{background:#ff9500}
 
 /* Hoja / formulario */
-.overlay{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.58);opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay{position:fixed;inset:0;z-index:50;background:var(--dimBg);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
 .overlay.on{opacity:1;pointer-events:auto}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-width:560px;margin:0 auto;background:var(--bg);border-radius:22px 22px 0 0;border:var(--sheetBorder);box-shadow:var(--sheetGlow);
   padding:8px 16px calc(env(safe-area-inset-bottom) + 18px);transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1),translate .32s cubic-bezier(.2,.8,.2,1);max-height:92vh;overflow-y:auto}
@@ -282,7 +282,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 
 <script>
 'use strict';
-const VERSION = '1.2.2';
+const VERSION = '1.2.3';
 const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last' };
 const $ = s => document.querySelector(s);
@@ -781,7 +781,7 @@ const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
 function isDark(){ const t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : darkMQ.matches; }
 function setBarColor(){
   const dim = $('#overlay').classList.contains('on');
-  const c = isDark() ? (dim ? '#0d0d0e' : '#202021') : (dim ? '#686868' : '#f7f7f8');
+  const c = isDark() ? (dim ? '#3d3d3e' : '#202021') : (dim ? '#686868' : '#f7f7f8');
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.removeAttribute('media'); m.setAttribute('content', c); });
 }
 if (darkMQ.addEventListener) darkMQ.addEventListener('change', setBarColor); else if (darkMQ.addListener) darkMQ.addListener(setBarColor);
