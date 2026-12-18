@@ -21,7 +21,7 @@ if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
 <style>
 :root{
   color-scheme:light dark;
-  --sheetBorder:0; --sheetGlow:none; --dimBg:rgba(0,0,0,.58); --bg:#e9e9ee; --card:#fff; --card2:#e5e5ea; --iconBg:#e5e5ea; --iconBorder:rgba(0,0,0,.12); --cajaBorder:rgba(31,157,72,.35); --text:#000; --muted:#6e6e73; --sep:rgba(60,60,67,.16);
+  --sheetBorder:0; --sheetGlow:none; --dimBg:rgba(0,0,0,.58); --bg:#e9e9ee; --card:#fff; --iconBg:#e5e5ea; --iconBorder:rgba(0,0,0,.12); --cajaBorder:rgba(31,157,72,.35); --text:#000; --muted:#6e6e73; --sep:rgba(60,60,67,.16);
   --green:#1f9d48; --red:#e5352b; --accent:#30b350; --accentTxt:#fff;
   --glass:rgba(255,255,255,.62); --glassBorder:rgba(255,255,255,.75); --glassShadow:0 0 18px rgba(0,0,0,.16),0 0 3px rgba(0,0,0,.08); --tabsBorder:#fff; --tabsBW:2px; --tabsGlow:inset 0 0 8px rgba(255,255,255,.95),;
   --head:rgba(255,255,255,.62); --cajaBg:#dcf2e2;
@@ -31,14 +31,14 @@ if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
 :root[data-theme="dark"]{color-scheme:dark}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --sheetBorder:.5px solid rgba(255,255,255,.22); --dimBg:rgba(255,255,255,.14); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
+    --sheetBorder:.5px solid rgba(255,255,255,.22); --dimBg:rgba(255,255,255,.14); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
     --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000;
     --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:inset 0 0 10px rgba(255,255,255,.09),0 8px 26px rgba(0,0,0,.7); --tabsBorder:rgba(255,255,255,.28); --tabsBW:1px; --tabsGlow:0 0 0 transparent,;
     --head:rgba(44,44,46,.72); --cajaBg:#12301c; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
   }
 }
 :root[data-theme="dark"]{
-  --sheetBorder:.5px solid rgba(255,255,255,.22); --dimBg:rgba(255,255,255,.14); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
+  --sheetBorder:.5px solid rgba(255,255,255,.22); --dimBg:rgba(255,255,255,.14); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.12);
   --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000;
   --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:inset 0 0 10px rgba(255,255,255,.09),0 8px 26px rgba(0,0,0,.7); --tabsBorder:rgba(255,255,255,.28); --tabsBW:1px; --tabsGlow:0 0 0 transparent,;
   --head:rgba(44,44,46,.72); --cajaBg:#12301c; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
@@ -59,6 +59,8 @@ header{position:sticky;top:0;z-index:20;background:var(--head);
 .top h1{font-size:21px;font-weight:700;margin:0;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top h1 small{font-size:11px;font-weight:500;color:var(--muted);margin-left:6px}
 .status{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap;margin-top:1px}
+.status span:last-child{overflow:hidden;text-overflow:ellipsis}
+.dot{flex:0 0 auto}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
 .dot.ok{background:var(--green)} .dot.busy{background:#ff9f0a;animation:pulse 1s infinite} .dot.err{background:var(--red)}
 @keyframes pulse{50%{opacity:.35}}
@@ -112,7 +114,6 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .pill{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:26px;background:rgba(127,127,127,.18);pointer-events:none}
 .tab{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 14px 6px;border-radius:26px;font-size:11px;font-weight:600;color:var(--text);transition:background .2s,color .2s;min-width:80px}
 .tab svg{width:22px;height:22px}
-.tab.on{color:var(--text)}
 .tab.on.t-ing{color:var(--green)} .tab.on.t-gas{color:var(--red)} .tab.on.t-can{color:#ff9500}
 .add{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;align-self:center}
 .add svg{width:26px;height:26px}
@@ -134,7 +135,6 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .sheethead h2{font-size:17px;margin:0;font-weight:600}
 .link{color:var(--accent);font-size:16px;font-weight:500;padding:6px 2px}
 .link.bold{font-weight:700}
-.link:disabled{opacity:.4}
 .group{background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:16px}
 .row{display:flex;align-items:center;gap:12px;padding:0 16px;min-height:50px;border-bottom:.5px solid var(--sep)}
 .row:last-child{border-bottom:0}
@@ -282,7 +282,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 
 <script>
 'use strict';
-const VERSION = '1.2.6';
+const VERSION = '1.0.0';
 const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last' };
 const $ = s => document.querySelector(s);
@@ -299,7 +299,7 @@ const S = {
   pending: load(LS.pend, []),                       // cambios aún no subidos
   sha: load(LS.sha, null),
   lastSync: load(LS.last, null),
-  tab: 'ingresos', limit: {}, editing: null, syncing: false, online: null
+  tab: 'ingresos', limit: {}, editing: null, syncing: false, again: false
 };
 // Autorrellena usuario/repositorio si se abre desde GitHub Pages
 if (!S.cfg.owner && location.hostname.endsWith('.github.io')) {
@@ -440,6 +440,8 @@ async function sync(manual){
   if (!configured()) { setStatus('err','Configura GitHub'); if (manual) toast('Faltan el usuario o el repositorio'); render(); return; }
   if (S.syncing) { S.again = true; return; }
   S.syncing = true;
+  const snap = () => JSON.stringify([view(), S.pending.length]);
+  const before = snap();
   setStatus('busy', S.pending.length && S.cfg.token ? 'Guardando…' : 'Actualizando…');
   try {
     for (let intento = 0; ; intento++) {
@@ -463,16 +465,14 @@ async function sync(manual){
       break;
     }
     save(LS.base, S.base); save(LS.pend, S.pending); save(LS.sha, S.sha);
-    S.online = true;
     S.lastSync = Date.now(); save(LS.last, S.lastSync);
     statusIdle();
   } catch (e) {
-    S.online = false;
     const s = e.status;
     let msg;
     if (e.msg) msg = e.msg;
     else if (s === 401) msg = 'Token no válido';
-    else if (s === 403 && !S.cfg.token) msg = 'Límite de GitHub, prueba luego';
+    else if (s === 429 || (s === 403 && !S.cfg.token)) msg = 'Límite de GitHub, prueba luego';
     else if (s === 403 || s === 404) msg = 'Sin permiso de escritura';
     else if (s) msg = 'Error de GitHub (' + s + ')';
     else if (e instanceof TypeError) msg = S.pending.length ? `Sin conexión · ${S.pending.length} pendiente${S.pending.length>1?'s':''}` : 'Sin conexión';
@@ -481,7 +481,7 @@ async function sync(manual){
     if (manual) toast('Error de sincronización: ' + msg);
   } finally {
     S.syncing = false;
-    render();
+    if (snap() !== before) render();
     if (S.again) { S.again = false; sync(manual); }
   }
 }
@@ -576,7 +576,7 @@ function toast(msg){
   clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2200);
 }
 let openSheet = null;
-function show(el){ el.style.translate = ''; openSheet = el; $('#overlay').classList.add('on'); el.classList.add('on'); if (window.setBarColor) setBarColor(); }
+function show(el){ el.style.translate = ''; openSheet = el; $('#overlay').classList.add('on'); el.classList.add('on'); setBarColor(); }
 /* Deslizar la ventana hacia abajo desde arriba para cerrarla */
 document.querySelectorAll('.sheet').forEach(sh => {
   let d = null;
@@ -613,7 +613,7 @@ document.querySelectorAll('.sheet').forEach(sh => {
   sh.addEventListener('touchend', end);
   sh.addEventListener('touchcancel', end);
 });
-function hide(){ if (!openSheet) return; openSheet.classList.remove('on'); $('#overlay').classList.remove('on'); openSheet = null; if (window.setBarColor) setBarColor(); document.activeElement && document.activeElement.blur(); }
+function hide(){ if (!openSheet) return; openSheet.classList.remove('on'); $('#overlay').classList.remove('on'); openSheet = null; setBarColor(); document.activeElement && document.activeElement.blur(); }
 $('#overlay').onclick = hide;
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = hide);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
@@ -687,7 +687,7 @@ const listEl = $('#list');
 listEl.addEventListener('touchstart', e => {
   const box = e.target.closest('.swipe');
   if (openSw && openSw !== box) closeSwipe(openSw);
-  if (!box || e.target.closest('.del')) { sw = null; return; }
+  if (!box || e.target.closest('.del') || !S.cfg.token) { sw = null; return; }
   const t = e.touches[0];
   sw = { box, card: box.querySelector('.card'), x: t.clientX, y: t.clientY, base: box === openSw ? -DEL : 0, pos: null, mode: null };
 }, {passive:true});
@@ -749,10 +749,11 @@ $('#btnDelete').onclick = () => {
   const rec = S.editing; if (!rec) return;
   if (removeRec(rec, true)) hide();
 };
-// Importe: solo números y una coma
+// Fecha visible como DD/MM/AAAA (móvil)
 function showFecha(){ const v = $('#fFecha').value; $('#fFechaTxt').textContent = v ? v.split('-').reverse().join('/') : 'Elegir'; }
 $('#fFecha').addEventListener('input', showFecha);
 $('#fFecha').addEventListener('change', showFecha);
+// Importe: solo números y una coma con dos decimales
 $('#fImporte').addEventListener('input', e => {
   let v = e.target.value.replace('.', ',').replace(/[^\d,]/g,'');
   const i = v.indexOf(','); if (i >= 0) v = v.slice(0, i+1) + v.slice(i+1).replace(/,/g,'').slice(0,2);
