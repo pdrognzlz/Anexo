@@ -63,7 +63,9 @@ header{position:sticky;top:0;z-index:20;background:var(--head);
   -webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
   padding-top:env(safe-area-inset-top);border-bottom:.5px solid var(--sep)}
 .top{display:flex;align-items:center;gap:10px;padding:10px 0 8px}
-.ttl{flex:1;min-width:0;padding-left:8px}
+.brand{flex:1;min-width:0;display:flex;align-items:center;gap:9px;padding-left:8px}
+.ball{width:34px;height:34px;flex:0 0 auto;color:var(--text);transform:translateY(1px)}
+.ttl{flex:1;min-width:0}
 .top h1{font-size:21px;font-weight:700;margin:0;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top h1 small{font-size:11px;font-weight:500;color:var(--muted);margin-left:6px}
 .status{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap;margin-top:1px}
@@ -159,10 +161,11 @@ body.kb .dock{display:none}
 .sheethead{display:flex;align-items:center;justify-content:space-between;padding:6px 0 12px}
 .sheethead h2{font-size:17px;margin:0;font-weight:600}
 .link.bold{font-weight:700}
-.hsp,.xbtn{width:32px;height:32px;flex:0 0 auto}
-.xbtn svg{width:15px;height:15px}
+.hsp,.xbtn{width:38px;height:38px;flex:0 0 auto}
+.xbtn svg{width:18px;height:18px}
 .formbtns{display:flex;gap:10px}
 .formbtns .btn{flex:1;margin-bottom:0}
+#sheetForm .btn.save{color:#fff}
 #sheetForm.k-gas .btn.save{background:var(--red);color:#fff}
 #sheetForm.k-can .btn.save{background:#ff9500;color:#fff}
 .group{background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:16px}
@@ -286,9 +289,12 @@ html body :is(button,[role="button"]):is(.btn.primary,.btn.danger,.btn.blue,.add
 <header>
   <div class="wrap">
     <div class="top">
-      <div class="ttl">
-        <h1>Anexo Miraflores<small id="verHead"></small></h1>
-        <div class="status" id="status"><span class="dot"></span><span>—</span></div>
+      <div class="brand">
+        <svg class="ball" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="ballClip"><circle cx="12" cy="12" r="10.6"/></clipPath></defs><g clip-path="url(#ballClip)" fill="currentColor"><path d="M12.00 7.70 L16.09 10.67 L14.53 15.48 L9.47 15.48 L7.91 10.67Z"/><path d="M12.00 4.60 L8.63 3.22 L8.55 -0.02 L15.45 -0.02 L15.37 3.22Z M19.04 9.71 L19.31 6.08 L22.36 5.01 L24.49 11.56 L21.39 12.49Z M16.35 17.99 L19.88 17.12 L21.85 19.70 L16.28 23.75 L14.43 21.08Z M7.65 17.99 L9.57 21.08 L7.72 23.75 L2.15 19.70 L4.12 17.12Z M4.96 9.71 L2.61 12.49 L-0.49 11.56 L1.64 5.01 L4.69 6.08Z"/></g><path d="M12.00 7.70 L12.00 4.60 M16.09 10.67 L19.04 9.71 M14.53 15.48 L16.35 17.99 M9.47 15.48 L7.65 17.99 M7.91 10.67 L4.96 9.71" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <div class="ttl">
+          <h1>Anexo<small id="verHead"></small></h1>
+          <div class="status" id="status"><span class="dot"></span><span>—</span></div>
+        </div>
       </div>
       <button class="iconbtn" id="btnSync" aria-label="Sincronizar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
@@ -391,7 +397,7 @@ html body :is(button,[role="button"]):is(.btn.primary,.btn.danger,.btn.blue,.add
 
 <script>
 'use strict';
-const VERSION = '1.0.4';
+const VERSION = '1.0.6';
 const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last' };
 const $ = s => document.querySelector(s);
