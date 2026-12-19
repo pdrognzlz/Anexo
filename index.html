@@ -158,10 +158,13 @@ body.kb .dock{display:none}
 .grab{width:38px;height:5px;border-radius:3px;background:var(--sep);margin:0 auto 6px}
 .sheethead{display:flex;align-items:center;justify-content:space-between;padding:6px 0 12px}
 .sheethead h2{font-size:17px;margin:0;font-weight:600}
-.link{color:var(--accent);font-size:16px;font-weight:500;padding:6px 2px}
 .link.bold{font-weight:700}
-#sheetForm.k-gas .link{color:var(--red)}
-#sheetForm.k-can .link{color:#ff9500}
+.hsp,.xbtn{width:32px;height:32px;flex:0 0 auto}
+.xbtn svg{width:15px;height:15px}
+.formbtns{display:flex;gap:10px}
+.formbtns .btn{flex:1;margin-bottom:0}
+#sheetForm.k-gas .btn.save{background:var(--red);color:#fff}
+#sheetForm.k-can .btn.save{background:#ff9500;color:#fff}
 .group{background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:16px}
 .row{display:flex;align-items:center;gap:12px;padding:0 16px;min-height:50px;border-bottom:.5px solid var(--sep)}
 .row:last-child{border-bottom:0}
@@ -219,39 +222,38 @@ body.kb .dock{display:none}
   --gNsh:inset 0 0 0 1px rgba(0,0,0,.11),inset 0 1.5px 0 rgba(255,255,255,1),inset 0 -1.5px 2px rgba(0,0,0,.045),0 4px 14px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05);
   --gCsh:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1.5px 1px rgba(255,255,255,.42),inset 0 -2px 4px rgba(0,0,0,.12),0 5px 16px rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.08);
   --gPill:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 1px rgba(0,0,0,.05);
-  --press:rgba(0,0,0,.1); --hov:rgba(0,0,0,.05); --ease:cubic-bezier(.22,1,.36,1);
+  --press:rgba(0,0,0,.1); --hov:rgba(0,0,0,.05); --cPress:rgba(0,0,0,.1); --cHov:rgba(0,0,0,.05); --ease:cubic-bezier(.22,1,.36,1);
 }
 :root[data-theme="dark"]{
   --gN:linear-gradient(180deg,#262626 0%,#202020 100%);
   --gNsh:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.1),0 2px 10px rgba(0,0,0,.45);
   --gCsh:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.14),0 2px 10px rgba(0,0,0,.35);
   --gPill:inset 0 0 0 .5px rgba(255,255,255,.04),inset 0 1px 2px rgba(0,0,0,.5);
-  --press:rgba(255,255,255,.14); --hov:rgba(255,255,255,.07); --tabsBorder:rgba(255,255,255,.14);
+  --press:rgba(255,255,255,.14); --hov:rgba(255,255,255,.07); --cPress:rgba(0,0,0,.24); --cHov:rgba(0,0,0,.12); --tabsBorder:rgba(255,255,255,.14);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --gN:linear-gradient(180deg,#262626 0%,#202020 100%);
   --gNsh:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.1),0 2px 10px rgba(0,0,0,.45);
   --gCsh:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.14),0 2px 10px rgba(0,0,0,.35);
   --gPill:inset 0 0 0 .5px rgba(255,255,255,.04),inset 0 1px 2px rgba(0,0,0,.5);
-  --press:rgba(255,255,255,.14); --hov:rgba(255,255,255,.07); --tabsBorder:rgba(255,255,255,.14);
+  --press:rgba(255,255,255,.14); --hov:rgba(255,255,255,.07); --cPress:rgba(0,0,0,.24); --cHov:rgba(0,0,0,.12); --tabsBorder:rgba(255,255,255,.14);
 }}
 /* Forma de píldora */
-.btn,.seg,.seg button,.link{border-radius:999px!important}
+.btn,.seg,.seg button{border-radius:999px!important}
 /* Botones neutros (blancos en claro, grafito en oscuro) */
-html .btn:not(.primary):not(.danger):not(.blue),html .iconbtn,html .link{background-color:transparent!important;background:var(--gN)!important;box-shadow:var(--gNsh)!important;border:0!important}
+html .btn:not(.primary):not(.danger):not(.blue),html .iconbtn{background-color:transparent!important;background:var(--gN)!important;box-shadow:var(--gNsh)!important;border:0!important}
 /* Botones de color (verde Descargar Excel, rojo Eliminar, +) */
 html .btn.primary,html .btn.danger,html .btn.blue{box-shadow:var(--gCsh)!important;border:0}
 html .addh{box-shadow:var(--gCsh)!important;border:0}
 /* Cancelar / Guardar de las ventanas: píldoras compactas */
-.sheethead .link{padding:7px 14px;font-size:15px}
 /* Selector de apariencia: segmento activo con bisel */
 .seg{box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
 html .seg button.on{box-shadow:var(--gNsh)!important;background:var(--gN)!important}
 /* Al pulsar: el color cambia (más oscuro en claro, más claro en oscuro) y se hunde un poco, como en iOS */
 :is(button,[role="button"]):not(:disabled):not(.tab):not(.card):active{background-image:linear-gradient(var(--press),var(--press))!important;transition:none!important}
-html body :is(.btn:not(.primary):not(.danger):not(.blue),.iconbtn,.link,.seg button.on):active{background:linear-gradient(var(--press),var(--press)),var(--gN)!important}
-:is(.btn,.iconbtn,.addh,.link):active{transform:scale(.96)}
-.btn,.iconbtn,.link{transition:transform .25s var(--ease),background .2s}
+html body :is(.btn:not(.primary):not(.danger):not(.blue),.iconbtn,.seg button.on):active{background:linear-gradient(var(--press),var(--press)),var(--gN)!important}
+:is(.btn,.iconbtn,.addh):active{transform:scale(.96)}
+.btn,.iconbtn{transition:transform .25s var(--ease),background .2s}
 /* Barra de pestañas con borde, bisel y selector con relieve */
 :root:not([data-theme="dark"]) .tabs.glass{box-shadow:0 0 0 .5px rgba(0,0,0,.14),inset 0 1.5px 0 rgba(255,255,255,1),inset 0 -1.5px 3px rgba(0,0,0,.04),0 8px 26px rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.06)}
 :root[data-theme="dark"] .tabs.glass{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.1),0 10px 30px rgba(0,0,0,.7)!important}
@@ -268,8 +270,14 @@ html body :is(.btn:not(.primary):not(.danger):not(.blue),.iconbtn,.link,.seg but
 @media (hover:hover) and (pointer:fine){
   :is(button,[role="button"]):not(:disabled){cursor:pointer}
   :is(button,[role="button"]):not(:disabled):not(.tab):not(.card):not(:active):hover{background-image:linear-gradient(var(--hov),var(--hov))!important}
-  html body :is(.btn:not(.primary):not(.danger):not(.blue),.iconbtn,.link,.seg button.on):not(:active):hover{background:linear-gradient(var(--hov),var(--hov)),var(--gN)!important}
+  html body :is(.btn:not(.primary):not(.danger):not(.blue),.iconbtn,.seg button.on):not(:active):hover{background:linear-gradient(var(--hov),var(--hov)),var(--gN)!important}
   .tab.t-ing:not(.on):hover{color:var(--green)} .tab.t-gas:not(.on):hover{color:var(--red)} .tab.t-can:not(.on):hover{color:#ff9500} .tab.t-cfg:not(.on):hover{color:#0a84ff}
+}
+
+/* Botones de color: pulsar y pasar el cursor los oscurece (también en modo oscuro) */
+html body :is(button,[role="button"]):is(.btn.primary,.btn.danger,.btn.blue,.addh,.del):not(:disabled):not(.tab):not(.card):active{background-image:linear-gradient(var(--cPress),var(--cPress))!important}
+@media (hover:hover) and (pointer:fine){
+  html body :is(button,[role="button"]):is(.btn.primary,.btn.danger,.btn.blue,.addh,.del):not(:disabled):not(.tab):not(.card):not(:active):hover{background-image:linear-gradient(var(--cHov),var(--cHov))!important}
 }
 </style>
 </head>
@@ -359,9 +367,9 @@ html body :is(.btn:not(.primary):not(.danger):not(.blue),.iconbtn,.link,.seg but
 <section class="sheet" id="sheetForm" aria-modal="true" role="dialog">
   <div class="grab"></div>
   <div class="sheethead">
-    <button class="link" data-close>Cancelar</button>
+    <span class="hsp"></span>
     <h2 id="formTitle">Nuevo ingreso</h2>
-    <button class="link bold" id="btnSave">Guardar</button>
+    <button class="iconbtn xbtn" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
   <div class="group">
     <div class="row"><label for="fFecha">Fecha</label><div class="datebox"><span id="fFechaTxt"></span><input type="date" id="fFecha" required></div></div>
@@ -371,7 +379,10 @@ html body :is(.btn:not(.primary):not(.danger):not(.blue),.iconbtn,.link,.seg but
   <div class="group">
     <div class="row area"><label for="fNotas">Notas:</label><textarea id="fNotas" placeholder="Observaciones (opcional)"></textarea></div>
   </div>
-  <button class="btn danger" id="btnDelete" hidden>Eliminar</button>
+  <div class="formbtns">
+    <button class="btn danger" id="btnDelete" hidden>Eliminar</button>
+    <button class="btn primary save" id="btnSave">Guardar</button>
+  </div>
 </section>
 
 
@@ -380,7 +391,7 @@ html body :is(.btn:not(.primary):not(.danger):not(.blue),.iconbtn,.link,.seg but
 
 <script>
 'use strict';
-const VERSION = '1.0.3';
+const VERSION = '1.0.4';
 const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last' };
 const $ = s => document.querySelector(s);
