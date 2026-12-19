@@ -63,7 +63,7 @@ header{position:sticky;top:0;z-index:20;background:var(--head);
   -webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
   padding-top:env(safe-area-inset-top);border-bottom:.5px solid var(--sep)}
 .top{display:flex;align-items:center;gap:10px;padding:10px 0 8px}
-.ttl{flex:1;min-width:0}
+.ttl{flex:1;min-width:0;padding-left:8px}
 .top h1{font-size:21px;font-weight:700;margin:0;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top h1 small{font-size:11px;font-weight:500;color:var(--muted);margin-left:6px}
 .status{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap;margin-top:1px}
@@ -134,11 +134,17 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .tab{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 14px 6px;border-radius:26px;font-size:11px;font-weight:600;color:var(--text);transition:background .2s,color .2s;min-width:80px}
 .tab svg{width:22px;height:22px}
 .tab.on.t-ing{color:var(--green)} .tab.on.t-gas{color:var(--red)} .tab.on.t-can{color:#ff9500}
-.add{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;align-self:center}
-.add svg{width:26px;height:26px}
-.add.glass{background:var(--green);color:#fff;border-color:transparent;box-shadow:none}
-.add.glass.gas{background:var(--red)}
-.add.glass.can{background:#ff9500}
+/* Botón + de la cabecera (un poco más grande que el de sincronizar) */
+.addh{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;background:var(--green);color:#fff;transition:transform .25s var(--ease),background .2s,opacity .2s}
+.addh svg{width:22px;height:22px}
+.addh.gas{background:var(--red)}
+.addh.can{background:#ff9500}
+.addh.off{opacity:0;pointer-events:none}
+/* Sección Ajustes (pestaña propia) */
+#settings{padding-top:14px}
+#settings .sec:first-child{margin-top:4px}
+.tab.on.t-cfg{color:#0a84ff}
+body.kb .dock{display:none}
 
 /* Hoja / formulario */
 .overlay{position:fixed;inset:0;z-index:50;background:var(--dimBg);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
@@ -229,7 +235,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 html .btn:not(.primary):not(.danger),html .iconbtn,html .link{background-color:transparent!important;background:var(--gN)!important;box-shadow:var(--gNsh)!important;border:0!important}
 /* Botones de color (verde Descargar Excel, rojo Eliminar, +) */
 html .btn.primary,html .btn.danger{box-shadow:var(--gCsh)!important;border:0}
-html .add.glass{box-shadow:var(--gCsh)!important;border:0}
+html .addh{box-shadow:var(--gCsh)!important;border:0}
 /* Cancelar / Guardar de las ventanas: píldoras compactas */
 .sheethead .link{padding:7px 14px;font-size:15px}
 /* Selector de apariencia: segmento activo con bisel */
@@ -238,8 +244,8 @@ html .seg button.on{box-shadow:var(--gNsh)!important;background:var(--gN)!import
 /* Al pulsar: el color cambia (más oscuro en claro, más claro en oscuro) y se hunde un poco, como en iOS */
 :is(button,[role="button"]):not(:disabled):not(.tab):not(.card):active{background-image:linear-gradient(var(--press),var(--press))!important;transition:none!important}
 html body :is(.btn:not(.primary):not(.danger),.iconbtn,.link,.seg button.on):active{background:linear-gradient(var(--press),var(--press)),var(--gN)!important}
-:is(.btn,.iconbtn,.add,.link):active{transform:scale(.96)}
-.btn,.iconbtn,.link,.add{transition:transform .25s var(--ease),background .2s}
+:is(.btn,.iconbtn,.addh,.link):active{transform:scale(.96)}
+.btn,.iconbtn,.link{transition:transform .25s var(--ease),background .2s}
 /* Barra de pestañas con borde, bisel y selector con relieve */
 :root:not([data-theme="dark"]) .tabs.glass{box-shadow:0 0 0 .5px rgba(0,0,0,.14),inset 0 1.5px 0 rgba(255,255,255,1),inset 0 -1.5px 3px rgba(0,0,0,.04),0 8px 26px rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.06)}
 :root[data-theme="dark"] .tabs.glass{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.1),0 10px 30px rgba(0,0,0,.7)!important}
@@ -257,7 +263,7 @@ html body :is(.btn:not(.primary):not(.danger),.iconbtn,.link,.seg button.on):act
   :is(button,[role="button"]):not(:disabled){cursor:pointer}
   :is(button,[role="button"]):not(:disabled):not(.tab):not(.card):not(:active):hover{background-image:linear-gradient(var(--hov),var(--hov))!important}
   html body :is(.btn:not(.primary):not(.danger),.iconbtn,.link,.seg button.on):not(:active):hover{background:linear-gradient(var(--hov),var(--hov)),var(--gN)!important}
-  .tab.t-ing:not(.on):hover{color:var(--green)} .tab.t-gas:not(.on):hover{color:var(--red)} .tab.t-can:not(.on):hover{color:#ff9500}
+  .tab.t-ing:not(.on):hover{color:var(--green)} .tab.t-gas:not(.on):hover{color:var(--red)} .tab.t-can:not(.on):hover{color:#ff9500} .tab.t-cfg:not(.on):hover{color:#0a84ff}
 }
 </style>
 </head>
@@ -273,8 +279,8 @@ html body :is(.btn:not(.primary):not(.danger),.iconbtn,.link,.seg button.on):act
       <button class="iconbtn" id="btnSync" aria-label="Sincronizar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
       </button>
-      <button class="iconbtn" id="btnCfg" aria-label="Ajustes">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <button class="addh" id="btnAdd" aria-label="Añadir">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
       </button>
     </div>
     <div class="caja">
@@ -297,6 +303,28 @@ html body :is(.btn:not(.primary):not(.danger),.iconbtn,.link,.seg button.on):act
     <button id="qClear" aria-label="Borrar búsqueda" hidden><svg viewBox="0 0 16 16"><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6"/></svg></button>
   </div>
   <div id="list"></div>
+  <section id="settings" hidden>
+    <div class="sec">Apariencia</div>
+    <div class="seg" id="segTheme">
+      <button data-theme="light">Claro</button>
+      <button data-theme="dark">Oscuro</button>
+      <button data-theme="auto">Automático</button>
+    </div>
+    <p class="hint">Automático sigue la configuración del dispositivo.</p>
+    <div class="sec" style="margin-top:22px">Sincronización con GitHub</div>
+    <div class="group">
+      <div class="row"><label for="cOwner">Usuario</label><input id="cOwner" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="usuario de GitHub"></div>
+      <div class="row"><label for="cRepo">Repositorio</label><input id="cRepo" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="anexo"></div>
+      <div class="row"><label for="cBranch">Rama de datos</label><input id="cBranch" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="datos"></div>
+      <div class="row"><label for="cPath">Archivo</label><input id="cPath" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Anexo.xlsx"></div>
+    </div>
+    <div class="group">
+      <div class="row"><label for="cToken">Token</label><input id="cToken" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…"></div>
+    </div>
+    <p class="hint">Sin token la app funciona en modo solo lectura (útil para compartirla con el equipo). Con token puedes añadir, editar y eliminar. El token solo se guarda en este dispositivo.</p>
+    <button class="btn primary" id="btnExport">Descargar Excel</button>
+    <div class="ver" id="verCfg"></div>
+  </section>
 </main></div>
 
 <nav class="dock">
@@ -311,10 +339,10 @@ html body :is(.btn:not(.primary):not(.danger),.iconbtn,.link,.seg button.on):act
     <button class="tab t-can" data-tab="cancelaciones">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M9.5 13l5 5M14.5 13l-5 5"/></svg>Cancelación
     </button>
+    <button class="tab t-cfg" data-tab="ajustes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Ajustes
+    </button>
   </div>
-  <button class="add glass" id="btnAdd" aria-label="Añadir">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-  </button>
 </nav>
 
 <div class="overlay" id="overlay"></div>
@@ -338,41 +366,13 @@ html body :is(.btn:not(.primary):not(.danger),.iconbtn,.link,.seg button.on):act
   <button class="btn danger" id="btnDelete" hidden>Eliminar</button>
 </section>
 
-<!-- Ajustes de sincronización -->
-<section class="sheet" id="sheetCfg" aria-modal="true" role="dialog">
-  <div class="grab"></div>
-  <div class="sheethead">
-    <button class="link" data-close>Cerrar</button>
-    <h2>Ajustes</h2>
-    <button class="link bold" id="btnCfgSave">Guardar</button>
-  </div>
-  <div class="sec">Apariencia</div>
-  <div class="seg" id="segTheme">
-    <button data-theme="light">Claro</button>
-    <button data-theme="dark">Oscuro</button>
-    <button data-theme="auto">Automático</button>
-  </div>
-  <p class="hint">Automático sigue la configuración del dispositivo.</p>
-  <div class="sec" style="margin-top:22px">Sincronización con GitHub</div>
-  <div class="group">
-    <div class="row"><label for="cOwner">Usuario</label><input id="cOwner" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="usuario de GitHub"></div>
-    <div class="row"><label for="cRepo">Repositorio</label><input id="cRepo" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="anexo"></div>
-    <div class="row"><label for="cBranch">Rama de datos</label><input id="cBranch" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="datos"></div>
-    <div class="row"><label for="cPath">Archivo</label><input id="cPath" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Anexo.xlsx"></div>
-  </div>
-  <div class="group">
-    <div class="row"><label for="cToken">Token</label><input id="cToken" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…"></div>
-  </div>
-  <p class="hint">Sin token la app funciona en modo solo lectura (útil para compartirla con el equipo). Con token puedes añadir, editar y eliminar. El token solo se guarda en este dispositivo.</p>
-  <button class="btn primary" id="btnExport">Descargar Excel</button>
-  <div class="ver" id="verCfg"></div>
-</section>
+
 
 <div class="toast glass" id="toast"></div>
 
 <script>
 'use strict';
-const VERSION = '1.0.1';
+const VERSION = '1.0.2';
 const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last' };
 const $ = s => document.querySelector(s);
@@ -649,6 +649,7 @@ function render(){
   tot.className = 'amt ' + (t.caja < 0 ? 'neg' : '');
   $('#sumIng').textContent = fmtEur(t.ing);
   $('#sumGas').textContent = fmtEur(t.gas);
+  if (S.tab === 'ajustes') return;
 
   const pendIds = new Set(S.pending.map(o => o.id));
   const isIng = S.tab === 'ingresos', isCan = S.tab === 'cancelaciones';
@@ -766,9 +767,13 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   S.tab = b.dataset.tab; S.limit = {}; S.q = ''; $('#q').value = ''; $('#qClear').hidden = true;
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
   placePill(true);
+  const isCfg = S.tab === 'ajustes';
+  $('.search').hidden = isCfg; $('#list').hidden = isCfg; $('#settings').hidden = !isCfg;
+  if (isCfg) fillCfg();
   render(); window.scrollTo({top:0}); $('#scroller').scrollTop = 0;
   $('#btnAdd').classList.toggle('gas', S.tab === 'gastos');
   $('#btnAdd').classList.toggle('can', S.tab === 'cancelaciones');
+  $('#btnAdd').classList.toggle('off', isCfg);
 });
 
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
@@ -906,18 +911,32 @@ $('#q').addEventListener('keydown', e => {
 $('#qClear').onclick = () => { $('#q').value = ''; $('#qClear').hidden = true; S.q = ''; S.limit = {}; render(); $('#q').focus(); };
 
 /* Ajustes */
-$('#btnCfg').onclick = () => {
+function fillCfg(){
   $('#cOwner').value = S.cfg.owner; $('#cRepo').value = S.cfg.repo;
   $('#cBranch').value = S.cfg.branch; $('#cPath').value = S.cfg.path; $('#cToken').value = S.cfg.token;
-  show($('#sheetCfg'));
-};
-$('#btnCfgSave').onclick = () => {
+}
+// Los ajustes se guardan solos al terminar de escribir en un campo (al salir de él o pulsar Intro)
+function saveCfg(){
+  const next = { owner:$('#cOwner').value.trim(), repo:$('#cRepo').value.trim(), branch:$('#cBranch').value.trim() || 'datos',
+                 path:$('#cPath').value.trim() || 'Anexo.xlsx', token:$('#cToken').value.trim() };
+  if (JSON.stringify(next) === JSON.stringify(S.cfg)) return;
   const prev = JSON.stringify([S.cfg.owner,S.cfg.repo,S.cfg.branch,S.cfg.path]);
-  S.cfg = { owner:$('#cOwner').value.trim(), repo:$('#cRepo').value.trim(), branch:$('#cBranch').value.trim() || 'datos',
-            path:$('#cPath').value.trim() || 'Anexo.xlsx', token:$('#cToken').value.trim() };
+  S.cfg = next;
   if (prev !== JSON.stringify([S.cfg.owner,S.cfg.repo,S.cfg.branch,S.cfg.path])) { S.base = {ingresos:[],gastos:[],cancelaciones:[]}; S.sha = null; }
-  save(LS.cfg, S.cfg); hide(); toast('Ajustes guardados'); sync(true);
-};
+  save(LS.cfg, S.cfg); toast('Ajustes guardados'); sync(true);
+}
+['#cOwner','#cRepo','#cBranch','#cPath','#cToken'].forEach(sel => {
+  $(sel).addEventListener('change', saveCfg);
+  $(sel).addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+});
+// Con el teclado abierto en el móvil se oculta la barra de pestañas (como en las apps nativas)
+(() => {
+  const coarse = window.matchMedia('(pointer:coarse)');
+  const isField = el => el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !['checkbox','radio','button'].includes(el.type)));
+  let t = null;
+  document.addEventListener('focusin', e => { if (coarse.matches && isField(e.target) && !e.target.closest('.sheet')) { clearTimeout(t); document.body.classList.add('kb'); } });
+  document.addEventListener('focusout', () => { clearTimeout(t); t = setTimeout(() => { if (!isField(document.activeElement)) document.body.classList.remove('kb'); }, 120); });
+})();
 $('#btnExport').onclick = () => XLSX.writeFile(buildWB(view()), 'Anexo.xlsx');
 $('#btnSync').onclick = () => sync(true);
 
