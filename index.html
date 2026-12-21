@@ -149,6 +149,13 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 #settings .sec:first-child{margin-top:4px}
 .tab.on.t-cfg{color:#0a84ff} .tab.on.t-mat{color:#af52de}
 .card .sub{font-size:13.5px;color:var(--muted);margin-top:3px}
+/* Material: tarjetas que se pueden arrastrar para ordenarlas */
+.mitem{position:relative}
+.mitem.dragging{z-index:5}
+.mitem.dragging .card{box-shadow:0 12px 30px rgba(0,0,0,.25);transform:scale(1.02)}
+.grip{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;margin:-10px -10px -10px 0;color:var(--muted);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.grip svg{width:20px;height:20px}
+.mitem.dragging .grip{cursor:grabbing}
 .card .date.none{color:var(--muted);font-weight:500}
 body.kb .dock{display:none}
 
@@ -433,7 +440,7 @@ html body :is(button,[role="button"]):is(.btn.primary,.btn.danger,.btn.blue,.add
 
 <script>
 'use strict';
-const VERSION = '1.1.1';
+const VERSION = '1.1.3';
 const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last', known:'anexo.known' };
 const $ = s => document.querySelector(s);
@@ -519,25 +526,32 @@ function readMaterial(wb){
   if (!rows.length) return [];
   const h = rows[0].map(norm);
   const col = (...names) => h.findIndex(x => names.some(n => x.startsWith(n)));
-  const cM = col('material','tipo'), cP = col('persona','lo tiene','nombre'), cF = col('fecha'), cId = col('id');
+  const cM = col('material','tipo'), cP = col('persona','lo tiene','nombre'), cF = col('fecha'), cO = col('orden'), cId = col('id');
   const out = [];
   rows.slice(1).forEach((r, i) => {
     const tipo = cM >= 0 && r[cM] != null ? String(r[cM]).trim() : '';
     if (!tipo) return;
     out.push({ id: (cId >= 0 && r[cId]) ? String(r[cId]) : 'mx-' + i, tipo,
-               persona: cP >= 0 && r[cP] != null ? String(r[cP]).trim() : '', fecha: toISO(r[cF]) || '' });
+               persona: cP >= 0 && r[cP] != null ? String(r[cP]).trim() : '', fecha: toISO(r[cF]) || '',
+               orden: cO >= 0 && r[cO] !== null && r[cO] !== '' && Number.isFinite(Number(r[cO])) ? Number(r[cO]) : undefined });
   });
   return out;
 }
 const parseWB = wb => ({ ingresos: readSheet(wb,'ingresos','ingresos'), gastos: readSheet(wb,'gastos','gastos'), cancelaciones: readSheet(wb,'cancelaciones','cancelaciones'), material: readMaterial(wb) });
 const MAT_DEFAULT = [{ id:'m-petos', tipo:'Petos', persona:'', fecha:'' }, { id:'m-balones', tipo:'Balones', persona:'', fecha:'' }];
 const matOrder = r => r.id === 'm-petos' ? '0' : r.id === 'm-balones' ? '1' : '2' + r.id;
-const materialList = d => ((d.material && d.material.length) ? [...d.material] : MAT_DEFAULT.map(r => ({...r}))).sort((a,b) => matOrder(a).localeCompare(matOrder(b)));
+// Orden elegido por el usuario (arrastrando); lo que no tenga orden va al final, Petos y Balones primero
+const ordOf = r => Number.isFinite(r.orden) ? r.orden : 1e6;
+const materialList = d => ((d.material && d.material.length) ? [...d.material] : MAT_DEFAULT.map(r => ({...r})))
+  .sort((a,b) => (ordOf(a) - ordOf(b)) || matOrder(a).localeCompare(matOrder(b)))
+  .map((r, i) => ({...r, orden: i}));
 const tabList = d => S.tab === 'material' ? materialList(d) : (d[S.tab] || []);
-// Petos y Balones vienen de serie; al tocar uno por primera vez se guardan los dos en el Excel
-function persistDefaultMaterial(exceptId){
-  if ((view().material || []).length) return;
-  MAT_DEFAULT.filter(r => r.id !== exceptId).forEach(r => S.pending.push({ type:'upsert', kind:'material', id:r.id, rec:{...r} }));
+// Petos y Balones vienen de serie: al tocar el material por primera vez se guardan en el Excel,
+// y cada material queda con su número de orden para que la lista salga siempre igual
+function normalizeMatOrder(){
+  const src = view().material || [];
+  if (src.length && src.every(r => Number.isFinite(r.orden))) return;
+  materialList(view()).forEach(r => S.pending.push({ type:'upsert', kind:'material', id:r.id, rec:{...r} }));
 }
 
 const sortAsc = list => [...list].sort((a,b) => a.fecha.localeCompare(b.fecha) || a.id.localeCompare(b.id));
@@ -558,8 +572,8 @@ function buildWB(d){
     sortAsc(d.gastos).map(r => [isoToSerial(r.fecha), r.importe, r.notas || '', r.id]), 0, 1, [12,11,48,10]), 'Gastos');
   XLSX.utils.book_append_sheet(wb, sheetFrom(['Fecha','Notas','ID'],
     sortAsc(d.cancelaciones || []).map(r => [isoToSerial(r.fecha), r.notas || '', r.id]), 0, -1, [12,48,10]), 'Cancelaciones');
-  XLSX.utils.book_append_sheet(wb, sheetFrom(['Material','Lo tiene','Fecha','ID'],
-    materialList(d).filter(r => (d.material || []).some(x => x.id === r.id)).map(r => [r.tipo, r.persona || '', r.fecha ? isoToSerial(r.fecha) : '', r.id]), 2, -1, [16,24,12,12]), 'Material');
+  XLSX.utils.book_append_sheet(wb, sheetFrom(['Material','Lo tiene','Fecha','Orden','ID'],
+    materialList(d).filter(r => (d.material || []).some(x => x.id === r.id)).map(r => [r.tipo, r.persona || '', r.fecha ? isoToSerial(r.fecha) : '', r.orden, r.id]), 2, -1, [16,24,12,8,12]), 'Material');
   const t = totals(d);
   const res = XLSX.utils.aoa_to_sheet([['Concepto','Importe'],
     ['Total ingresos',{t:'n',f:'SUM(Ingresos!C:C)',v:t.ing,z:'#,##0.00 €'}],
@@ -862,7 +876,7 @@ function renderMaterial(d){
   const pendIds = new Set(S.pending.map(o => o.id));
   openSw = null;
   const trash = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
-  $('#list').innerHTML = materialList(d).map(r => `<div class="month"><span>${esc(r.tipo)}</span><span></span></div>
+  $('#list').innerHTML = materialList(d).map(r => `<div class="mitem" data-id="${esc(r.id)}"><div class="month"><span>${esc(r.tipo)}</span><span></span></div>
     <div class="swipe" data-id="${esc(r.id)}">
       <button class="del" aria-label="Eliminar">${trash}Eliminar</button>
       <button class="card${pendIds.has(r.id) ? ' pending' : ''}" data-id="${esc(r.id)}">
@@ -870,8 +884,9 @@ function renderMaterial(d){
           <div class="date${r.persona ? '' : ' none'}">${r.persona ? esc(r.persona) : 'Sin asignar'}</div>
           ${r.fecha ? `<div class="sub">${fmtDate(r.fecha)}</div>` : ''}
         </div>
+        <span class="grip" aria-label="Mover" title="Arrastrar para ordenar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 12h14M5 16h14"/></svg></span>
       </button>
-    </div>`).join('');
+    </div></div>`).join('');
 }
 
 /* ---------- UI ---------- */
@@ -970,6 +985,7 @@ function openForm(rec){
   $('#sheetForm').classList.toggle('k-gas', S.tab === 'gastos');
   $('#sheetForm').classList.toggle('k-can', S.tab === 'cancelaciones');
   $('#fFecha').value = rec ? (rec.fecha || today()) : today(); showFecha();
+  S.matDateSet = false;
   $('#fFocos').checked = rec ? !!rec.focos : false;
   $('#fImporte').value = rec ? String(rec.importe).replace('.', ',') : '';
   $('#fNotas').value = rec ? rec.notas || '' : '';
@@ -980,6 +996,7 @@ function openForm(rec){
 $('#btnAdd').onclick = () => openForm(null);
 $('#list').onclick = e => {
   if (e.target.closest('#btnMore')) { S.limit[S.tab] = (S.limit[S.tab] || PAGE) + PAGE; render(); return; }
+  if (e.target.closest('.grip')) return;
   const box = e.target.closest('.swipe'); if (!box) return;
   const rec = tabList(view()).find(r => r.id === box.dataset.id);
   if (e.target.closest('.del')) { if (rec && !removeRec(rec, true)) closeSwipe(box); return; }
@@ -987,6 +1004,57 @@ $('#list').onclick = e => {
   if (openSw) { closeSwipe(openSw); return; }
   if (rec) openForm(rec);
 };
+
+/* Material: arrastrar el asa (≡) para cambiar el orden de las tarjetas */
+let mdrag = null;
+listEl_md();
+function listEl_md(){
+  const L = $('#list');
+  L.addEventListener('pointerdown', e => {
+    const g = e.target.closest('.grip');
+    if (!g || S.tab !== 'material' || mdrag) return;
+    e.preventDefault(); e.stopPropagation();
+    if (!canWrite()) return;
+    const item = g.closest('.mitem'), items = [...L.querySelectorAll('.mitem')];
+    const rects = items.map(el => el.getBoundingClientRect());
+    const from = items.indexOf(item);
+    const gap = items.length > 1 ? (from < items.length - 1 ? rects[from + 1].top - rects[from].bottom : rects[from].top - rects[from - 1].bottom) : 0;
+    mdrag = { item, items, rects, from, to: from, y0: e.clientY, pid: e.pointerId, H: rects[from].height + gap };
+    try { g.setPointerCapture(e.pointerId); } catch (_) {}
+    item.classList.add('dragging');
+    items.forEach(el => { if (el !== item) el.style.transition = 'transform .2s cubic-bezier(.2,.8,.2,1)'; });
+  });
+  L.addEventListener('pointermove', e => {
+    if (!mdrag || e.pointerId !== mdrag.pid) return;
+    e.preventDefault();
+    const { item, items, rects, from, H } = mdrag, dy = e.clientY - mdrag.y0;
+    item.style.transform = `translateY(${dy}px)`;
+    const c = rects[from].top + rects[from].height / 2 + dy;
+    let to = from;
+    for (let i = 0; i < from; i++) if (c < rects[i].top + rects[i].height / 2) { to = i; break; }
+    if (to === from) for (let i = items.length - 1; i > from; i--) if (c > rects[i].top + rects[i].height / 2) { to = i; break; }
+    mdrag.to = to;
+    items.forEach((el, i) => {
+      if (el === item) return;
+      const s = (from < to && i > from && i <= to) ? -H : (from > to && i >= to && i < from) ? H : 0;
+      el.style.transform = s ? `translateY(${s}px)` : '';
+    });
+  });
+  const end = () => {
+    if (!mdrag) return;
+    const { item, items, from, to } = mdrag; mdrag = null;
+    items.forEach(el => { el.style.transform = ''; el.style.transition = ''; });
+    item.classList.remove('dragging');
+    if (from === to) return;
+    normalizeMatOrder();
+    const list = materialList(view());
+    const [m] = list.splice(from, 1); list.splice(to, 0, m);
+    list.forEach((r, i) => S.pending.push({ type:'upsert', kind:'material', id:r.id, rec:{...r, orden:i} }));
+    save(LS.pend, S.pending); render(); sync();
+  };
+  L.addEventListener('pointerup', end);
+  L.addEventListener('pointercancel', end);
+}
 
 /* Deslizar a la izquierda para eliminar (pantallas táctiles) */
 const DEL = 88; // 80 del botón + 8 de separación
@@ -1004,7 +1072,7 @@ const listEl = $('#list');
 listEl.addEventListener('touchstart', e => {
   const box = e.target.closest('.swipe');
   if (openSw && openSw !== box) closeSwipe(openSw);
-  if (!box || e.target.closest('.del') || !S.cfg.token) { sw = null; return; }
+  if (!box || e.target.closest('.del') || e.target.closest('.grip') || !S.cfg.token) { sw = null; return; }
   const t = e.touches[0];
   sw = { box, card: box.querySelector('.card'), x: t.clientX, y: t.clientY, base: box === openSw ? -DEL : 0, pos: null, mode: null };
 }, {passive:true});
@@ -1040,7 +1108,7 @@ function removeRec(rec, ask){
   const what = S.tab === 'cancelaciones' ? `la cancelación del ${dmy(rec.fecha)}`
     : S.tab === 'material' ? `el material «${rec.tipo}»` : `este ${K.one} de ${fmtEur(rec.importe)} (${fmtDate(rec.fecha)})`;
   if (ask && !confirm(`¿Eliminar ${what}?`)) return false;
-  if (S.tab === 'material') persistDefaultMaterial(rec.id);
+  if (S.tab === 'material') normalizeMatOrder();
   queue({ type:'delete', kind:S.tab, id:rec.id, rec:{fecha:rec.fecha, importe:rec.importe} });
   toast(K.one[0].toUpperCase() + K.one.slice(1) + (K.fem ? ' eliminada' : ' eliminado'));
   return true;
@@ -1053,8 +1121,9 @@ $('#btnSave').onclick = () => {
   if (S.tab === 'material') {
     const tipo = $('#fMat').value.trim();
     if (!tipo) return toast('Indica el material');
-    const rec = { id: S.editing ? S.editing.id : newId('m'), tipo, persona: $('#fPers').value.trim(), fecha: $('#fFecha').value || '' };
-    persistDefaultMaterial(rec.id);
+    normalizeMatOrder();
+    const rec = { id: S.editing ? S.editing.id : newId('m'), tipo, persona: $('#fPers').value.trim(), fecha: $('#fFecha').value || '',
+                  orden: S.editing ? S.editing.orden : materialList(view()).length };
     queue({ type:'upsert', kind:'material', id:rec.id, rec });
     hide();
     toast(S.editing ? 'Cambios guardados' : 'Material añadido');
@@ -1081,6 +1150,13 @@ $('#btnDelete').onclick = () => {
 // Fecha visible como DD/MM/AAAA (móvil)
 function showFecha(){ const v = $('#fFecha').value; $('#fFechaTxt').textContent = v ? v.split('-').reverse().join('/') : 'Elegir'; }
 $('#fFecha').addEventListener('input', showFecha);
+// Material: al editar, tocar la fecha la cambia a hoy (una vez; luego se puede elegir otra en el calendario)
+function matDateToday(){
+  if (S.tab !== 'material' || !S.editing || S.matDateSet) return;
+  S.matDateSet = true;
+  $('#fFecha').value = today(); showFecha();
+}
+['pointerdown','touchstart','focus'].forEach(ev => $('#fFecha').addEventListener(ev, matDateToday, {passive:true}));
 $('#fFecha').addEventListener('change', showFecha);
 // Importe: solo números y una coma con dos decimales
 $('#fImporte').addEventListener('input', e => {
