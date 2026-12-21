@@ -71,7 +71,7 @@ header{position:sticky;top:0;z-index:20;background:var(--head);
 .status{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap;margin-top:1px}
 .status span:last-child{overflow:hidden;text-overflow:ellipsis}
 .dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--muted)}
-.dot.ok{background:var(--green)} .dot.busy{background:#ff9f0a;animation:pulse 1s infinite} .dot.err{background:var(--red)}
+.dot.ok{background:var(--green)} .dot.busy{background:#ff9f0a;animation:pulse 1s infinite} .dot.err{background:var(--red)} .dot.warn{background:#ff9f0a}
 @keyframes pulse{50%{opacity:.35}}
 .iconbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--iconBg);border:.5px solid var(--iconBorder)}
 .iconbtn svg{width:19px;height:19px}
@@ -133,7 +133,8 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .tabs{display:flex;padding:4px;border-radius:32px;position:relative}
 .tabs.glass{border:var(--tabsBW,1px) solid var(--tabsBorder);box-shadow:var(--tabsGlow) var(--glassShadow)}
 .pill{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:26px;background:rgba(127,127,127,.18);pointer-events:none}
-.tab{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 14px 6px;border-radius:26px;font-size:11px;font-weight:600;color:var(--text);transition:background .2s,color .2s;min-width:80px}
+.tab{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 3px 6px;border-radius:26px;font-size:10.5px;font-weight:600;color:var(--text);transition:background .2s,color .2s;width:68px;white-space:nowrap;letter-spacing:-.1px}
+@media (max-width:370px){ .tab{width:62px;font-size:9.5px;letter-spacing:-.25px} }
 .tab svg{width:22px;height:22px}
 .tab.on.t-ing{color:var(--green)} .tab.on.t-gas{color:var(--red)} .tab.on.t-can{color:#ff9500}
 /* Botón + de la cabecera (un poco más grande que el de sincronizar) */
@@ -141,11 +142,14 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .addh svg{width:22px;height:22px}
 .addh.gas{background:var(--red)}
 .addh.can{background:#ff9500}
+.addh.mat{background:#af52de}
 .addh.off{width:0;margin-left:-10px;opacity:0;transform:scale(.4);pointer-events:none}
 /* Sección Ajustes (pestaña propia) */
 #settings{padding-top:14px}
 #settings .sec:first-child{margin-top:4px}
-.tab.on.t-cfg{color:#0a84ff}
+.tab.on.t-cfg{color:#0a84ff} .tab.on.t-mat{color:#af52de}
+.card .sub{font-size:13.5px;color:var(--muted);margin-top:3px}
+.card .date.none{color:var(--muted);font-weight:500}
 body.kb .dock{display:none}
 
 /* Hoja / formulario */
@@ -272,7 +276,7 @@ html body :is(.btn:not(.primary):not(.danger):not(.blue),.iconbtn,.seg button.on
   :is(button,[role="button"]):not(:disabled){cursor:pointer}
   :is(button,[role="button"]):not(:disabled):not(.tab):not(.card):not(:active):hover{background-image:linear-gradient(var(--hov),var(--hov))!important}
   html body :is(.btn:not(.primary):not(.danger):not(.blue),.iconbtn,.seg button.on):not(:active):hover{background:linear-gradient(var(--hov),var(--hov)),var(--gN)!important}
-  .tab.t-ing:not(.on):hover{color:var(--green)} .tab.t-gas:not(.on):hover{color:var(--red)} .tab.t-can:not(.on):hover{color:#ff9500} .tab.t-cfg:not(.on):hover{color:#0a84ff}
+  .tab.t-ing:not(.on):hover{color:var(--green)} .tab.t-gas:not(.on):hover{color:var(--red)} .tab.t-can:not(.on):hover{color:#ff9500} .tab.t-cfg:not(.on):hover{color:#0a84ff} .tab.t-mat:not(.on):hover{color:#af52de}
 }
 
 /* Botones de color: pulsar y pasar el cursor los oscurece (también en modo oscuro) */
@@ -282,8 +286,26 @@ html body :is(button,[role="button"]):is(.btn.primary,.btn.danger,.btn.blue,.add
 }
 
 /* Modo oscuro: texto negro en los botones de fondo verde (Guardar, Descargar Excel y + de Ingresos) */
-:root[data-theme="dark"] #sheetForm .btn.save,:root[data-theme="dark"] .addh:not(.gas):not(.can){color:#000}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #sheetForm .btn.save,:root:not([data-theme="light"]) .addh:not(.gas):not(.can){color:#000}}
+:root[data-theme="dark"] #sheetForm .btn.save,:root[data-theme="dark"] .addh:not(.gas):not(.can):not(.mat){color:#000}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #sheetForm .btn.save,:root:not([data-theme="light"]) .addh:not(.gas):not(.can):not(.mat){color:#000}}
+
+/* Hoja de acciones tipo iOS (aviso de conflicto de sincronización) */
+:root{--blueTxt:#0a7fc0}
+:root[data-theme="dark"]{--blueTxt:#3aa8e8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--blueTxt:#3aa8e8}}
+#overlay2{z-index:60}
+.asheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-width:520px;margin:0 auto;padding:0 10px calc(env(safe-area-inset-bottom) + 10px);transform:translateY(110%);transition:transform .28s cubic-bezier(.4,0,1,1),visibility 0s .28s;visibility:hidden}
+.asheet.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.32,.72,0,1),visibility 0s}
+.asheet .box{background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:8px}
+.asheet .msg{padding:14px 16px;text-align:center;border-bottom:.5px solid var(--sep)}
+.asheet .msg b{display:block;font-size:14px;color:var(--muted);font-weight:600}
+.asheet .msg p{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.45;white-space:pre-line;text-align:left}
+.asheet .box button{display:block;width:100%;padding:16px;font-size:18px;color:var(--blueTxt);border-bottom:.5px solid var(--sep)}
+.asheet .box button:last-child{border-bottom:0}
+.asheet .box button.red{color:var(--red)}
+.asheet .cancel{display:block;width:100%;padding:16px;font-size:18px;font-weight:600;background:var(--card);border-radius:14px;color:var(--blueTxt)}
+@media (min-width:700px){ .asheet{bottom:auto;top:50%;transform:translateY(-46%) scale(.96);opacity:0;transition:transform .22s,opacity .22s,visibility 0s .22s;max-width:380px}
+  .asheet.on{transform:translateY(-50%);opacity:1;transition:transform .22s,opacity .22s} }
 </style>
 </head>
 <body>
@@ -363,6 +385,9 @@ html body :is(button,[role="button"]):is(.btn.primary,.btn.danger,.btn.blue,.add
     <button class="tab t-can" data-tab="cancelaciones">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M9.5 13l5 5M14.5 13l-5 5"/></svg>Cancelación
     </button>
+    <button class="tab t-mat" data-tab="material">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h2.2c.3 1.9 1.3 3 2.8 3s2.5-1.1 2.8-3H17v3.6c0 1.6 2 2.2 2 4.4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9c0-2.2 2-2.8 2-4.4z"/></svg>Material
+    </button>
     <button class="tab t-cfg" data-tab="ajustes">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Ajustes
     </button>
@@ -370,6 +395,13 @@ html body :is(button,[role="button"]):is(.btn.primary,.btn.danger,.btn.blue,.add
 </nav>
 
 <div class="overlay" id="overlay"></div>
+
+<!-- Hoja de acciones (conflicto de sincronización) -->
+<div class="overlay" id="overlay2"></div>
+<div class="asheet" id="asheet" role="alertdialog" aria-modal="true" aria-labelledby="asTitle">
+  <div class="box"><div class="msg"><b id="asTitle"></b><p id="asMsg"></p></div><div id="asBtns"></div></div>
+  <button class="cancel" id="asCancel">Cancelar</button>
+</div>
 
 <!-- Formulario ingreso / gasto -->
 <section class="sheet" id="sheetForm" aria-modal="true" role="dialog">
@@ -380,11 +412,13 @@ html body :is(button,[role="button"]):is(.btn.primary,.btn.danger,.btn.blue,.add
     <button class="iconbtn xbtn" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
   <div class="group">
+    <div class="row" id="rowMat"><label for="fMat">Material</label><input id="fMat" placeholder="Petos, balones…" autocomplete="off"></div>
+    <div class="row" id="rowPers"><label for="fPers">Lo tiene</label><input id="fPers" placeholder="Nombre" autocomplete="off"></div>
     <div class="row"><label for="fFecha">Fecha</label><div class="datebox"><span id="fFechaTxt"></span><input type="date" id="fFecha" required></div></div>
     <div class="row" id="rowFocos"><label for="fFocos" class="lblicon">Focos<span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg></span></label><label class="switch"><input type="checkbox" id="fFocos"><span></span></label></div>
     <div class="row big" id="rowImporte"><label for="fImporte">Importe</label><input id="fImporte" inputmode="decimal" placeholder="0,00" autocomplete="off"><span class="eur">€</span></div>
   </div>
-  <div class="group">
+  <div class="group" id="groupNotas">
     <div class="row area"><label for="fNotas">Notas:</label><textarea id="fNotas" placeholder="Observaciones (opcional)"></textarea></div>
   </div>
   <div class="formbtns">
@@ -399,9 +433,9 @@ html body :is(button,[role="button"]):is(.btn.primary,.btn.danger,.btn.blue,.add
 
 <script>
 'use strict';
-const VERSION = '1.0.9';
+const VERSION = '1.1.1';
 const PAGE = 50;
-const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last' };
+const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last', known:'anexo.known' };
 const $ = s => document.querySelector(s);
 const eur = new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
 const fmtEur = n => eur.format(n || 0);
@@ -415,8 +449,9 @@ const S = {
   base: load(LS.base, {ingresos:[],gastos:[],cancelaciones:[]}),   // último contenido leído de GitHub
   pending: load(LS.pend, []),                       // cambios aún no subidos
   sha: load(LS.sha, null),
+  known: load(LS.known, []),   // versiones del Excel que este dispositivo ya conoce (para no confundir una lectura atrasada de GitHub con un cambio de otro dispositivo)
   lastSync: load(LS.last, null),
-  tab: 'ingresos', limit: {}, q: '', editing: null, syncing: false, again: false
+  tab: 'ingresos', limit: {}, q: '', editing: null, syncing: false, again: false, conflict: false, conflictAsked: null
 };
 // Autorrellena usuario/repositorio si se abre desde GitHub Pages
 if (!S.cfg.owner && location.hostname.endsWith('.github.io')) {
@@ -427,7 +462,7 @@ if (!S.cfg.owner && location.hostname.endsWith('.github.io')) {
 }
 
 function applyOps(data, ops){
-  const d = { ingresos:[...(data.ingresos||[])], gastos:[...(data.gastos||[])], cancelaciones:[...(data.cancelaciones||[])] };
+  const d = { ingresos:[...(data.ingresos||[])], gastos:[...(data.gastos||[])], cancelaciones:[...(data.cancelaciones||[])], material:[...(data.material||[])] };
   for (const op of ops) {
     const list = d[op.kind].filter(r => r.id !== op.id);
     if (op.type === 'upsert') list.push(op.rec);
@@ -476,7 +511,34 @@ function readSheet(wb, name, kind){
   });
   return out;
 }
-const parseWB = wb => ({ ingresos: readSheet(wb,'ingresos','ingresos'), gastos: readSheet(wb,'gastos','gastos'), cancelaciones: readSheet(wb,'cancelaciones','cancelaciones') });
+// Material: quién tiene ahora cada tipo de material (sin histórico)
+function readMaterial(wb){
+  const key = wb.SheetNames.find(n => norm(n) === 'material');
+  if (!key) return [];
+  const rows = XLSX.utils.sheet_to_json(wb.Sheets[key], {header:1, raw:true, defval:null});
+  if (!rows.length) return [];
+  const h = rows[0].map(norm);
+  const col = (...names) => h.findIndex(x => names.some(n => x.startsWith(n)));
+  const cM = col('material','tipo'), cP = col('persona','lo tiene','nombre'), cF = col('fecha'), cId = col('id');
+  const out = [];
+  rows.slice(1).forEach((r, i) => {
+    const tipo = cM >= 0 && r[cM] != null ? String(r[cM]).trim() : '';
+    if (!tipo) return;
+    out.push({ id: (cId >= 0 && r[cId]) ? String(r[cId]) : 'mx-' + i, tipo,
+               persona: cP >= 0 && r[cP] != null ? String(r[cP]).trim() : '', fecha: toISO(r[cF]) || '' });
+  });
+  return out;
+}
+const parseWB = wb => ({ ingresos: readSheet(wb,'ingresos','ingresos'), gastos: readSheet(wb,'gastos','gastos'), cancelaciones: readSheet(wb,'cancelaciones','cancelaciones'), material: readMaterial(wb) });
+const MAT_DEFAULT = [{ id:'m-petos', tipo:'Petos', persona:'', fecha:'' }, { id:'m-balones', tipo:'Balones', persona:'', fecha:'' }];
+const matOrder = r => r.id === 'm-petos' ? '0' : r.id === 'm-balones' ? '1' : '2' + r.id;
+const materialList = d => ((d.material && d.material.length) ? [...d.material] : MAT_DEFAULT.map(r => ({...r}))).sort((a,b) => matOrder(a).localeCompare(matOrder(b)));
+const tabList = d => S.tab === 'material' ? materialList(d) : (d[S.tab] || []);
+// Petos y Balones vienen de serie; al tocar uno por primera vez se guardan los dos en el Excel
+function persistDefaultMaterial(exceptId){
+  if ((view().material || []).length) return;
+  MAT_DEFAULT.filter(r => r.id !== exceptId).forEach(r => S.pending.push({ type:'upsert', kind:'material', id:r.id, rec:{...r} }));
+}
 
 const sortAsc = list => [...list].sort((a,b) => a.fecha.localeCompare(b.fecha) || a.id.localeCompare(b.id));
 function sheetFrom(head, rows, dateCol, moneyCol, widths){
@@ -496,6 +558,8 @@ function buildWB(d){
     sortAsc(d.gastos).map(r => [isoToSerial(r.fecha), r.importe, r.notas || '', r.id]), 0, 1, [12,11,48,10]), 'Gastos');
   XLSX.utils.book_append_sheet(wb, sheetFrom(['Fecha','Notas','ID'],
     sortAsc(d.cancelaciones || []).map(r => [isoToSerial(r.fecha), r.notas || '', r.id]), 0, -1, [12,48,10]), 'Cancelaciones');
+  XLSX.utils.book_append_sheet(wb, sheetFrom(['Material','Lo tiene','Fecha','ID'],
+    materialList(d).filter(r => (d.material || []).some(x => x.id === r.id)).map(r => [r.tipo, r.persona || '', r.fecha ? isoToSerial(r.fecha) : '', r.id]), 2, -1, [16,24,12,12]), 'Material');
   const t = totals(d);
   const res = XLSX.utils.aoa_to_sheet([['Concepto','Importe'],
     ['Total ingresos',{t:'n',f:'SUM(Ingresos!C:C)',v:t.ing,z:'#,##0.00 €'}],
@@ -553,70 +617,136 @@ async function putRemote(data, sha, msg){
 }
 function httpErr(res){ const e = new Error('HTTP ' + res.status); e.status = res.status; return e; }
 
-async function sync(manual){
+// Sincronización con GitHub:
+// · cada cambio se guarda al momento en el dispositivo (pendiente) y se intenta subir;
+// · sin cobertura queda «Offline · Pendiente» y se sube solo al volver la conexión o al abrir la app;
+// · si el Excel de GitHub cambió desde otro dispositivo y aquí hay cambios sin subir, no se sobrescribe nada:
+//   se muestra el aviso de conflicto para elegir qué hacer.
+// resolve: 'merge' (juntar), 'mine' (quedarme con los de este dispositivo) o 'theirs' (quedarme con los de GitHub)
+async function sync(manual, resolve){
   if (!configured()) { setStatus('err','Configura GitHub'); if (manual) toast('Faltan el usuario o el repositorio'); render(); return; }
   if (S.syncing) { S.again = true; return; }
+  if (!navigator.onLine) {
+    statusOffline();
+    if (manual) toast(S.pending.length ? 'Sin conexión: los cambios se subirán solos al volver la cobertura' : 'Sin conexión');
+    return;
+  }
   S.syncing = true;
   const snap = () => JSON.stringify([view(), S.pending.length]);
   const before = snap();
+  let conflict = false, stale = false;
   setStatus('busy', S.pending.length && S.cfg.token ? 'Guardando…' : 'Actualizando…');
   try {
     for (let intento = 0; ; intento++) {
       const remote = await fetchRemote();
       if (remote.missing && !(S.pending.length && S.cfg.token)) throw msgErr(`Archivo «${S.cfg.path}» no encontrado`, 404);
+      // GitHub a veces devuelve durante unos segundos una versión anterior que ya conocemos: se ignora y se reintenta
+      if (remote.sha && S.sha && remote.sha !== S.sha && S.known.includes(remote.sha) && resolve !== 'theirs') { stale = true; break; }
       if (S.pending.length && S.cfg.token) {
+        // ¿Cambió el Excel de GitHub desde la última vez que este dispositivo lo sincronizó?
+        const changedElsewhere = !!(S.sha && remote.sha && remote.sha !== S.sha);
+        if (changedElsewhere && !resolve) { conflict = remote.sha; break; }
+        if (resolve === 'theirs') {
+          S.base = remote.data; S.sha = remote.sha; S.pending = [];
+          break;
+        }
         const sent = S.pending.slice();
-        const merged = applyOps(remote.data, sent);
+        const data = resolve === 'mine' ? applyOps(S.base, sent) : applyOps(remote.data, sent);
         const desc = sent.length === 1 ? describe(sent[0]) : `${sent.length} cambios`;
         try {
-          S.sha = await putRemote(merged, remote.sha, `Anexo: ${desc}`);
+          S.sha = await putRemote(data, remote.sha, `Anexo: ${desc}`);
         } catch (e) {
-          if ((e.status === 409 || e.status === 422) && intento < 3) continue; // otro dispositivo guardó a la vez
+          // Otro dispositivo guardó justo entre la lectura y la subida
+          if ((e.status === 409 || e.status === 422) && intento < 3) { if (!resolve) { conflict = 'race'; break; } continue; }
           throw e;
         }
-        S.base = merged;
+        S.base = data;
         S.pending = S.pending.slice(sent.length);
       } else {
         S.base = remote.data; S.sha = remote.sha;
       }
       break;
     }
+    if (S.sha && !S.known.includes(S.sha)) { S.known = S.known.concat(S.sha).slice(-30); save(LS.known, S.known); }
     save(LS.base, S.base); save(LS.pend, S.pending); save(LS.sha, S.sha);
-    S.lastSync = Date.now(); save(LS.last, S.lastSync);
-    statusIdle();
+    if (stale) {
+      statusIdle();
+      if (!S.staleRetry) S.staleRetry = setTimeout(() => { S.staleRetry = null; sync(); }, 4000);
+    } else if (conflict) {
+      S.conflict = true;
+      setStatus('warn', 'Conflicto con GitHub');
+      // Se pregunta una vez por cada cambio nuevo en GitHub; al pulsar sincronizar se vuelve a preguntar
+      if (manual || S.conflictAsked !== conflict) { S.conflictAsked = conflict; askConflict(); }
+    } else {
+      S.conflict = false; S.conflictAsked = null;
+      S.lastSync = Date.now(); save(LS.last, S.lastSync);
+      statusIdle();
+      if (resolve === 'theirs') toast('Datos descargados de GitHub');
+      else if (resolve) toast('Cambios subidos a GitHub');
+    }
   } catch (e) {
     const s = e.status;
-    let msg;
+    let msg, kind = 'err';
     if (e.msg) msg = e.msg;
     else if (s === 401) msg = 'Token no válido';
     else if (s === 429 || (s === 403 && !S.cfg.token)) msg = 'Límite de GitHub, prueba luego';
     else if (s === 403 || s === 404) msg = 'Sin permiso de escritura';
     else if (s) msg = 'Error de GitHub (' + s + ')';
-    else if (e instanceof TypeError) msg = S.pending.length ? `Sin conexión · ${S.pending.length} pendiente${S.pending.length>1?'s':''}` : 'Sin conexión';
+    else if (e instanceof TypeError) { msg = S.pending.length ? 'Offline · Pendiente' : 'Sin conexión'; kind = 'warn'; }
     else msg = 'Archivo no válido';
-    setStatus('err', msg);
-    if (manual) toast('Error de sincronización: ' + msg);
+    setStatus(kind, msg);
+    if (manual) toast(kind === 'warn' ? (S.pending.length ? 'Sin conexión: los cambios se subirán solos al volver la cobertura' : 'Sin conexión') : 'Error de sincronización: ' + msg);
   } finally {
     S.syncing = false;
     if (snap() !== before) render();
     if (S.again) { S.again = false; sync(manual); }
   }
 }
+function statusOffline(){
+  setStatus('warn', S.pending.length && S.cfg.token ? 'Offline · Pendiente' : 'Sin conexión');
+}
+function askConflict(){
+  actionSheet('Cambios en otro dispositivo',
+    'El Excel de GitHub ha cambiado desde otro dispositivo (el iPad, el ordenador…) y en este tienes cambios sin subir. No se ha sobrescrito nada. Elige qué hacer:\n\n' +
+    '• Juntar los dos: tus cambios se añaden a los de GitHub y no se pierde nada (recomendado).\n' +
+    '• Quedarme con los míos: se suben los datos de este dispositivo y se pierden los cambios hechos en el otro.\n' +
+    '• Quedarme con los de GitHub: se descargan y se pierden los cambios de aquí sin subir.\n\n' +
+    'Si cancelas, no se sube ni se descarga nada y tus cambios quedan pendientes.',
+    [{ label: 'Juntar los dos', fn: () => sync(true, 'merge') },
+     { label: 'Quedarme con los míos', fn: () => sync(true, 'mine') },
+     { label: 'Quedarme con los de GitHub', red: true, fn: () => sync(true, 'theirs') }]);
+}
+/* Hoja de acciones tipo iOS (para el aviso de conflicto) */
+function actionSheet(title, msg, buttons){
+  $('#asTitle').textContent = title; $('#asMsg').textContent = msg;
+  const box = $('#asBtns'); box.innerHTML = '';
+  buttons.forEach(b => {
+    const el = document.createElement('button');
+    el.textContent = b.label; if (b.red) el.className = 'red';
+    el.onclick = () => { closeActionSheet(); b.fn(); };
+    box.appendChild(el);
+  });
+  $('#overlay2').classList.add('on'); $('#asheet').classList.add('on'); setBarColor();
+}
+function closeActionSheet(){ $('#overlay2').classList.remove('on'); $('#asheet').classList.remove('on'); setBarColor(); }
 const KINDS = {
   ingresos:      { one:'ingreso',     nuevo:'Nuevo', fem:false, empty:'Aún no hay ingresos.' },
   gastos:        { one:'gasto',       nuevo:'Nuevo', fem:false, empty:'Aún no hay gastos.' },
-  cancelaciones: { one:'cancelación', nuevo:'Nueva', fem:true,  empty:'Aún no hay cancelaciones.' }
+  cancelaciones: { one:'cancelación', nuevo:'Nueva', fem:true,  empty:'Aún no hay cancelaciones.' },
+  material:      { one:'material',    nuevo:'Nuevo', fem:false, empty:'Aún no hay material.' }
 };
 function describe(op){
   const k = KINDS[op.kind].one;
   const f = (op.rec || {}).fecha || '';
   if (op.type === 'delete') return `elimina ${k}`;
+  if (op.kind === 'material') return `material ${op.rec.tipo}: ${op.rec.persona || 'sin asignar'}`;
   return op.kind === 'cancelaciones' ? `${k} ${f}` : `${k} ${f} ${fmtEur(op.rec.importe)}`;
 }
 const dmy = iso => iso.split('-').reverse().join('/');
 function statusIdle(){
   if (!S.cfg.token) setStatus('ok','Solo lectura');
-  else if (S.pending.length) setStatus('err',`${S.pending.length} pendiente${S.pending.length>1?'s':''}`);
+  else if (S.conflict) setStatus('warn','Conflicto con GitHub');
+  else if (S.pending.length) setStatus('warn', navigator.onLine ? 'Pendiente de subir' : 'Offline · Pendiente');
   else setStatus('ok', S.lastSync ? 'Sincronizado: ' + new Date(S.lastSync).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}) : 'Sincronizado');
 }
 function setStatus(kind, text){
@@ -677,6 +807,7 @@ function render(){
   $('#sumIng').textContent = fmtEur(t.ing);
   $('#sumGas').textContent = fmtEur(t.gas);
   if (S.tab === 'ajustes') return;
+  if (S.tab === 'material') return renderMaterial(d);
 
   const pendIds = new Set(S.pending.map(o => o.id));
   const isIng = S.tab === 'ingresos', isCan = S.tab === 'cancelaciones';
@@ -727,6 +858,22 @@ function render(){
   $('#list').innerHTML = html;
 }
 
+function renderMaterial(d){
+  const pendIds = new Set(S.pending.map(o => o.id));
+  openSw = null;
+  const trash = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
+  $('#list').innerHTML = materialList(d).map(r => `<div class="month"><span>${esc(r.tipo)}</span><span></span></div>
+    <div class="swipe" data-id="${esc(r.id)}">
+      <button class="del" aria-label="Eliminar">${trash}Eliminar</button>
+      <button class="card${pendIds.has(r.id) ? ' pending' : ''}" data-id="${esc(r.id)}">
+        <div class="info">
+          <div class="date${r.persona ? '' : ' none'}">${r.persona ? esc(r.persona) : 'Sin asignar'}</div>
+          ${r.fecha ? `<div class="sub">${fmtDate(r.fecha)}</div>` : ''}
+        </div>
+      </button>
+    </div>`).join('');
+}
+
 /* ---------- UI ---------- */
 function toast(msg){
   const t = $('#toast'); t.textContent = msg; t.classList.add('on');
@@ -774,7 +921,7 @@ function hide(){ if (!openSheet) return; openSheet.classList.remove('on'); $('#o
 $('#overlay').onclick = hide;
 $('#overlay').addEventListener('wheel', e => e.preventDefault(), {passive:false}); // con una ventana abierta, el fondo no se desplaza
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = hide);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#asheet').classList.contains('on')) $('#asCancel').click(); else hide(); } });
 
 function placePill(animate){
   const pill = $('#pill'), on = document.querySelector('.tab.on');
@@ -795,11 +942,12 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
   placePill(true);
   const isCfg = S.tab === 'ajustes';
-  $('.search').hidden = isCfg; $('#list').hidden = isCfg; $('#settings').hidden = !isCfg;
+  $('.search').hidden = isCfg || S.tab === 'material'; $('#list').hidden = isCfg; $('#settings').hidden = !isCfg;
   if (isCfg) fillCfg();
   render(); window.scrollTo({top:0}); $('#scroller').scrollTop = 0;
   $('#btnAdd').classList.toggle('gas', S.tab === 'gastos');
   $('#btnAdd').classList.toggle('can', S.tab === 'cancelaciones');
+  $('#btnAdd').classList.toggle('mat', S.tab === 'material');
   $('#btnAdd').classList.toggle('off', isCfg);
 });
 
@@ -814,10 +962,14 @@ function openForm(rec){
   S.editing = rec || null;
   $('#formTitle').textContent = (rec ? 'Editar ' : K.nuevo + ' ') + K.one;
   $('#rowFocos').hidden = !isIng;
-  $('#rowImporte').hidden = S.tab === 'cancelaciones';
+  const isMat = S.tab === 'material';
+  $('#rowImporte').hidden = S.tab === 'cancelaciones' || isMat;
+  $('#rowMat').hidden = !isMat; $('#rowPers').hidden = !isMat; $('#groupNotas').hidden = isMat;
+  $('#fMat').value = rec && isMat ? rec.tipo : '';
+  $('#fPers').value = rec && isMat ? rec.persona || '' : '';
   $('#sheetForm').classList.toggle('k-gas', S.tab === 'gastos');
   $('#sheetForm').classList.toggle('k-can', S.tab === 'cancelaciones');
-  $('#fFecha').value = rec ? rec.fecha : today(); showFecha();
+  $('#fFecha').value = rec ? (rec.fecha || today()) : today(); showFecha();
   $('#fFocos').checked = rec ? !!rec.focos : false;
   $('#fImporte').value = rec ? String(rec.importe).replace('.', ',') : '';
   $('#fNotas').value = rec ? rec.notas || '' : '';
@@ -829,7 +981,7 @@ $('#btnAdd').onclick = () => openForm(null);
 $('#list').onclick = e => {
   if (e.target.closest('#btnMore')) { S.limit[S.tab] = (S.limit[S.tab] || PAGE) + PAGE; render(); return; }
   const box = e.target.closest('.swipe'); if (!box) return;
-  const rec = view()[S.tab].find(r => r.id === box.dataset.id);
+  const rec = tabList(view()).find(r => r.id === box.dataset.id);
   if (e.target.closest('.del')) { if (rec && !removeRec(rec, true)) closeSwipe(box); return; }
   if (box.dataset.swiped) return;
   if (openSw) { closeSwipe(openSw); return; }
@@ -885,8 +1037,10 @@ document.addEventListener('touchstart', e => { if (openSw && !e.target.closest('
 function removeRec(rec, ask){
   if (!canWrite()) return false;
   const K = KINDS[S.tab];
-  const what = S.tab === 'cancelaciones' ? `la cancelación del ${dmy(rec.fecha)}` : `este ${K.one} de ${fmtEur(rec.importe)} (${fmtDate(rec.fecha)})`;
+  const what = S.tab === 'cancelaciones' ? `la cancelación del ${dmy(rec.fecha)}`
+    : S.tab === 'material' ? `el material «${rec.tipo}»` : `este ${K.one} de ${fmtEur(rec.importe)} (${fmtDate(rec.fecha)})`;
   if (ask && !confirm(`¿Eliminar ${what}?`)) return false;
+  if (S.tab === 'material') persistDefaultMaterial(rec.id);
   queue({ type:'delete', kind:S.tab, id:rec.id, rec:{fecha:rec.fecha, importe:rec.importe} });
   toast(K.one[0].toUpperCase() + K.one.slice(1) + (K.fem ? ' eliminada' : ' eliminado'));
   return true;
@@ -896,6 +1050,16 @@ function queue(op){
   render(); sync();
 }
 $('#btnSave').onclick = () => {
+  if (S.tab === 'material') {
+    const tipo = $('#fMat').value.trim();
+    if (!tipo) return toast('Indica el material');
+    const rec = { id: S.editing ? S.editing.id : newId('m'), tipo, persona: $('#fPers').value.trim(), fecha: $('#fFecha').value || '' };
+    persistDefaultMaterial(rec.id);
+    queue({ type:'upsert', kind:'material', id:rec.id, rec });
+    hide();
+    toast(S.editing ? 'Cambios guardados' : 'Material añadido');
+    return;
+  }
   const isIng = S.tab === 'ingresos', isCan = S.tab === 'cancelaciones', K = KINDS[S.tab];
   const fecha = $('#fFecha').value;
   const txt = $('#fImporte').value.trim();
@@ -1033,7 +1197,7 @@ $('#btnSync').onclick = () => sync(true);
 const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
 function isDark(){ const t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : darkMQ.matches; }
 function setBarColor(){
-  const dim = $('#overlay').classList.contains('on');
+  const dim = $('#overlay').classList.contains('on') || $('#overlay2').classList.contains('on');
   const c = isDark() ? (dim ? '#3d3d3e' : '#202021') : (dim ? '#686868' : '#f7f7f8');
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.removeAttribute('media'); m.setAttribute('content', c); });
 }
@@ -1065,10 +1229,17 @@ placePill(false);
 
 /* Arranque */
 render();
-if (S.cfg.token) statusIdle(); else setStatus('ok','Solo lectura');
+$('#asCancel').onclick = $('#overlay2').onclick = () => { closeActionSheet(); statusIdle(); };
+if (!navigator.onLine && configured()) statusOffline(); else if (S.cfg.token) statusIdle(); else setStatus('ok','Solo lectura');
 sync();
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); });
-window.addEventListener('online', () => sync());
+// Al recuperar la cobertura con la app abierta, los cambios pendientes se suben solos
+window.addEventListener('online', () => { if (S.pending.length && S.cfg.token) toast('Conexión recuperada: subiendo cambios pendientes'); sync(); });
+window.addEventListener('offline', () => statusOffline());
+// Por si el aviso de conexión no llega (pasa a veces en iPhone): reintento cada 30 s mientras haya cambios pendientes
+setInterval(() => {
+  if (S.pending.length && S.cfg.token && !S.conflict && navigator.onLine && document.visibilityState === 'visible') sync();
+}, 30000);
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
