@@ -280,6 +280,10 @@ html body :is(button,[role="button"]):is(.btn.primary,.btn.danger,.btn.blue,.add
 @media (hover:hover) and (pointer:fine){
   html body :is(button,[role="button"]):is(.btn.primary,.btn.danger,.btn.blue,.addh,.del):not(:disabled):not(.tab):not(.card):not(:active):hover{background-image:linear-gradient(var(--cHov),var(--cHov))!important}
 }
+
+/* Modo oscuro: texto negro en los botones de fondo verde (Guardar, Descargar Excel y + de Ingresos) */
+:root[data-theme="dark"] #sheetForm .btn.save,:root[data-theme="dark"] .addh:not(.gas):not(.can){color:#000}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #sheetForm .btn.save,:root:not([data-theme="light"]) .addh:not(.gas):not(.can){color:#000}}
 </style>
 </head>
 <body>
@@ -395,7 +399,7 @@ html body :is(button,[role="button"]):is(.btn.primary,.btn.danger,.btn.blue,.add
 
 <script>
 'use strict';
-const VERSION = '1.0.7';
+const VERSION = '1.0.8';
 const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last' };
 const $ = s => document.querySelector(s);
