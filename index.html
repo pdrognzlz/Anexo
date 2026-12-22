@@ -556,7 +556,7 @@ html body .ask .cb.blue:active{background-image:linear-gradient(var(--cPress),va
 
 <script>
 'use strict';
-const VERSION = '1.2.0';
+const VERSION = '1.2.1';
 const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last', known:'anexo.known' };
 const $ = s => document.querySelector(s);
@@ -1433,7 +1433,7 @@ document.querySelectorAll('#segTheme button').forEach(b => b.onclick = () => {
   applyTheme(theme);
 });
 $('#verHead').textContent = 'v' + VERSION;
-$('#verCfg').textContent = 'Anexo Miraflores · versión ' + VERSION;
+$('#verCfg').textContent = `Aplicación Anexo v${VERSION}, creada por Pedro González.`;
 
 /* Altura de la cabecera (para el contenido en móvil) */
 const head = document.querySelector('header');
