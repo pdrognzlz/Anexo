@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Anexo">
-<meta name="theme-color" content="#f7f7f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#202021" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e9e9ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <script>
 (function(){var t='auto';try{t=localStorage.getItem('anexo.theme')||'auto'}catch(e){}
 if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
@@ -300,19 +300,131 @@ html body :is(button,[role="button"]):is(.btn.primary,.btn.danger,.btn.blue,.add
 :root{--blueTxt:#0a7fc0}
 :root[data-theme="dark"]{--blueTxt:#3aa8e8}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--blueTxt:#3aa8e8}}
-#overlay2{z-index:60}
-.asheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-width:520px;margin:0 auto;padding:0 10px calc(env(safe-area-inset-bottom) + 10px);transform:translateY(110%);transition:transform .28s cubic-bezier(.4,0,1,1),visibility 0s .28s;visibility:hidden}
-.asheet.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.32,.72,0,1),visibility 0s}
-.asheet .box{background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:8px}
-.asheet .msg{padding:14px 16px;text-align:center;border-bottom:.5px solid var(--sep)}
-.asheet .msg b{display:block;font-size:14px;color:var(--muted);font-weight:600}
-.asheet .msg p{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.45;white-space:pre-line;text-align:left}
-.asheet .box button{display:block;width:100%;padding:16px;font-size:18px;color:var(--blueTxt);border-bottom:.5px solid var(--sep)}
-.asheet .box button:last-child{border-bottom:0}
-.asheet .box button.red{color:var(--red)}
-.asheet .cancel{display:block;width:100%;padding:16px;font-size:18px;font-weight:600;background:var(--card);border-radius:14px;color:var(--blueTxt)}
-@media (min-width:700px){ .asheet{bottom:auto;top:50%;transform:translateY(-46%) scale(.96);opacity:0;transition:transform .22s,opacity .22s,visibility 0s .22s;max-width:380px}
-  .asheet.on{transform:translateY(-50%);opacity:1;transition:transform .22s,opacity .22s} }
+/* =========================================================================
+   LIQUID GLASS (mismo estilo que la app Gastos): cristal translúcido con desenfoque,
+   cabecera flotante con degradado, barra de pestañas con lente, botones de cristal,
+   ventanas con esquinas grandes y avisos centrados de cristal
+   ========================================================================= */
+:root{
+  --red:#ff3b30; --accent:#34c759; --blue:#007aff; --orange:#ff9500; --purple:#af52de;
+  --glass:rgba(255,255,255,.58); --glassBorder:rgba(255,255,255,.75); --glassHi:rgba(255,255,255,.9);
+  --glassShadow:0 10px 34px rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.06);
+  --lens:rgba(118,118,128,.16); --fill:rgba(118,118,128,.12); --fill2:rgba(118,118,128,.2);
+  /* botones neutros de cristal */
+  --gN:rgba(255,255,255,.58);
+  --gNsh:0 6px 20px rgba(0,0,0,.08),0 1px 3px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(255,255,255,.75);
+  --sheetBorder:0; --sheetGlow:0 -8px 40px rgba(0,0,0,.28),0 0 0 .5px rgba(0,0,0,.08);
+}
+:root[data-theme="dark"]{
+  --red:#ff453a; --accent:#30d158; --blue:#0a84ff; --orange:#ff9f0a; --purple:#bf5af2;
+  --glass:rgba(28,28,30,.55); --glassBorder:rgba(255,255,255,.12); --glassHi:rgba(255,255,255,.16);
+  --glassShadow:0 10px 34px rgba(0,0,0,.5);
+  --lens:rgba(255,255,255,.14); --fill:rgba(118,118,128,.24); --fill2:rgba(118,118,128,.32);
+  --gN:rgba(44,44,46,.62);
+  --gNsh:0 6px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 .5px rgba(255,255,255,.12);
+  --sheetBorder:0; --sheetGlow:0 -4px 50px rgba(255,255,255,.22),0 0 22px rgba(150,185,255,.16),inset 0 1px 0 rgba(255,255,255,.3);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --red:#ff453a; --accent:#30d158; --blue:#0a84ff; --orange:#ff9f0a; --purple:#bf5af2;
+  --glass:rgba(28,28,30,.55); --glassBorder:rgba(255,255,255,.12); --glassHi:rgba(255,255,255,.16);
+  --glassShadow:0 10px 34px rgba(0,0,0,.5);
+  --lens:rgba(255,255,255,.14); --fill:rgba(118,118,128,.24); --fill2:rgba(118,118,128,.32);
+  --gN:rgba(44,44,46,.62);
+  --gNsh:0 6px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 .5px rgba(255,255,255,.12);
+  --sheetBorder:0; --sheetGlow:0 -4px 50px rgba(255,255,255,.22),0 0 22px rgba(150,185,255,.16),inset 0 1px 0 rgba(255,255,255,.3);
+}}
+body{letter-spacing:-.01em}
+.glass{-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);box-shadow:var(--glassShadow),inset 0 1px 0 var(--glassHi)}
+/* Botones neutros: cristal translúcido con desenfoque */
+html .btn:not(.primary):not(.danger):not(.blue),html .iconbtn{-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+/* Botones de color: color sólido de iOS, sin bisel (como «Descargar Excel» de Gastos) */
+html .btn.primary,html .btn.danger,html .btn.blue{box-shadow:none!important}
+.btn{min-height:50px;padding:0 18px;font-size:16px;font-weight:600}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.blue{background:var(--blue)}
+#sheetForm .formbtns .btn{min-height:52px;font-size:17px}
+#sheetForm .btn.save{background:var(--accent)}
+
+/* Cabecera flotante: sin barra, con un degradado desenfocado que se funde con el contenido */
+header{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:0!important}
+header::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-22px;pointer-events:none;
+  background:linear-gradient(var(--bg) 0%,var(--bg) 55%,color-mix(in srgb,var(--bg) 70%,transparent) 82%,transparent);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+header>*{position:relative}
+.iconbtn{width:40px;height:40px}
+.iconbtn svg{width:20px;height:20px}
+#btnSync.spin svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* Botón +: cristal de color, como el botón flotante de Gastos */
+.addh{width:46px;height:46px}
+.addh svg{width:24px;height:24px}
+html .addh{background:color-mix(in srgb,var(--accent) 88%,transparent)!important;-webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%);
+  box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.35)!important}
+html .addh.gas{background:color-mix(in srgb,var(--red) 88%,transparent)!important;box-shadow:0 8px 22px color-mix(in srgb,var(--red) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.35)!important}
+html .addh.can{background:color-mix(in srgb,var(--orange) 88%,transparent)!important;box-shadow:0 8px 22px color-mix(in srgb,var(--orange) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.35)!important}
+html .addh.mat{background:color-mix(in srgb,var(--purple) 88%,transparent)!important;box-shadow:0 8px 22px color-mix(in srgb,var(--purple) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.35)!important}
+/* Tarjeta En caja: cristal tintado de verde */
+.caja{border-radius:24px;background:color-mix(in srgb,var(--cajaBg) 78%,transparent);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);
+  box-shadow:var(--glassShadow),inset 0 1px 0 var(--glassHi)}
+
+/* Tarjetas, grupos y listas con esquinas de iOS */
+.card,.swipe,.swipe .del{border-radius:22px}
+.group{border-radius:22px}
+.diag{border-radius:18px}
+.grab{background:var(--fill2)}
+
+/* Barra de pestañas Liquid Glass con lente */
+.tabs.glass{border:.5px solid var(--glassBorder)!important;border-radius:34px;padding:5px;box-shadow:var(--glassShadow),inset 0 1px 0 var(--glassHi)!important}
+.pill{top:5px;bottom:5px;border-radius:28px;background:var(--lens)!important;box-shadow:none!important}
+.tab{width:70px;padding:7px 0 6px;border-radius:28px;transition:transform .2s,color .2s}
+.tab svg{width:25px;height:25px;stroke-width:1.9}
+.tab:active{transform:scale(.92)}
+.tab.on.t-ing{color:var(--accent)} .tab.on.t-gas{color:var(--red)} .tab.on.t-can{color:var(--orange)} .tab.on.t-mat{color:var(--purple)} .tab.on.t-cfg{color:var(--blue)}
+@media (max-width:370px){ .tab{width:63px} .tab svg{width:23px;height:23px} }
+
+/* Selector de apariencia (segmentado de iOS) */
+.seg{background:var(--fill);padding:3px;box-shadow:none!important}
+.seg button{padding:7px 10px;font-weight:600;color:var(--muted);transition:background-color .25s,color .25s,box-shadow .25s}
+html .seg button.on{background:var(--card)!important;color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.12)!important}
+:root[data-theme="dark"] .seg button.on{background:#636366!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg button.on{background:#636366!important}}
+
+/* Velo y ventanas */
+.overlay{-webkit-backdrop-filter:blur(10px) saturate(120%);backdrop-filter:blur(10px) saturate(120%);transition:opacity .35s}
+.sheet{border-radius:34px 34px 0 0;transition:transform .42s cubic-bezier(.25,1,.35,1),translate .42s cubic-bezier(.25,1,.35,1)}
+:root[data-theme="dark"] .sheet{background:#000}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sheet{background:#000}}
+@media (min-width:700px){ .sheet{border-radius:34px} }
+.hsp,.xbtn{width:40px;height:40px}
+
+/* Aviso superior de cristal con icono, que baja con un rebote */
+.toast{display:flex;align-items:center;gap:8px;border-radius:22px;padding:11px 18px;font-size:15px;font-weight:600;text-align:left;
+  transform:translate(-50%,calc(-100% - env(safe-area-inset-top) - 40px));transition:transform .45s cubic-bezier(.3,1.3,.45,1),opacity .3s,visibility 0s .45s}
+.toast.on{transform:translate(-50%,0);transition:transform .45s cubic-bezier(.3,1.3,.45,1),opacity .2s,visibility 0s}
+.toast svg{width:18px;height:18px;flex:0 0 auto}
+
+/* Aviso de conflicto: ventana centrada de cristal (como en Gastos) */
+.ask{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s linear .2s}
+:root[data-theme="dark"] .ask{background:rgba(255,255,255,.08)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ask{background:rgba(255,255,255,.08)}}
+.ask.on{opacity:1;visibility:visible;transition:opacity .2s,visibility 0s}
+.ask .box{width:100%;max-width:340px;border-radius:26px;padding:20px 16px 12px;border:.5px solid var(--glassBorder);transform:scale(1.08);transition:transform .25s cubic-bezier(.3,1.3,.45,1);max-height:90vh;overflow-y:auto}
+:root[data-theme="dark"] .ask .box{background:rgba(30,30,32,.85)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ask .box{background:rgba(30,30,32,.85)}}
+.ask.on .box{transform:none}
+.ask h4{margin:0 0 6px;font-size:17px;font-weight:600;text-align:center}
+.ask p{margin:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.4;white-space:pre-line}
+.cv{background:var(--fill);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.cv b{display:block;font-size:14px} .cv small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.cbtns{display:grid;gap:8px;margin-top:12px}
+.ask .cb{display:block;width:100%;height:46px;border-radius:23px;font-size:15px;font-weight:600;background:var(--fill2);color:var(--text)}
+.ask .cb.blue{background:var(--blue);color:#fff}
+.ask .cb.red{color:var(--red)}
+.ask .cb.link{background:none;color:var(--blue);height:40px;margin-top:4px}
+html body .ask .cb.blue:active{background-image:linear-gradient(var(--cPress),var(--cPress))!important}
+/* Modo oscuro: texto negro en los botones de fondo verde (se mantiene con el estilo Liquid Glass) */
+:root[data-theme="dark"] #sheetForm .btn.save,:root[data-theme="dark"] .btn.primary,:root[data-theme="dark"] .addh:not(.gas):not(.can):not(.mat){color:#000!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #sheetForm .btn.save,:root:not([data-theme="light"]) .btn.primary,:root:not([data-theme="light"]) .addh:not(.gas):not(.can):not(.mat){color:#000!important}}
 </style>
 </head>
 <body>
@@ -403,11 +515,15 @@ html body :is(button,[role="button"]):is(.btn.primary,.btn.danger,.btn.blue,.add
 
 <div class="overlay" id="overlay"></div>
 
-<!-- Hoja de acciones (conflicto de sincronización) -->
-<div class="overlay" id="overlay2"></div>
-<div class="asheet" id="asheet" role="alertdialog" aria-modal="true" aria-labelledby="asTitle">
-  <div class="box"><div class="msg"><b id="asTitle"></b><p id="asMsg"></p></div><div id="asBtns"></div></div>
-  <button class="cancel" id="asCancel">Cancelar</button>
+<!-- Aviso de conflicto de sincronización (ventana centrada de cristal) -->
+<div class="ask" id="asheet" role="alertdialog" aria-modal="true" aria-labelledby="asTitle">
+  <div class="box glass">
+    <h4 id="asTitle"></h4>
+    <p id="asMsg"></p>
+    <div id="asInfo"></div>
+    <div class="cbtns" id="asBtns"></div>
+    <button class="cb link" id="asCancel">Decidir más tarde</button>
+  </div>
 </div>
 
 <!-- Formulario ingreso / gasto -->
@@ -440,7 +556,7 @@ html body :is(button,[role="button"]):is(.btn.primary,.btn.danger,.btn.blue,.add
 
 <script>
 'use strict';
-const VERSION = '1.1.4';
+const VERSION = '1.2.0';
 const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last', known:'anexo.known' };
 const $ = s => document.querySelector(s);
@@ -666,7 +782,12 @@ async function sync(manual, resolve){
       if (S.pending.length && S.cfg.token) {
         // ¿Cambió el Excel de GitHub desde la última vez que este dispositivo lo sincronizó?
         const changedElsewhere = !!(S.sha && remote.sha && remote.sha !== S.sha);
-        if (changedElsewhere && !resolve) { conflict = remote.sha; break; }
+        if (changedElsewhere && !resolve) {
+          conflict = remote.sha;
+          const n = k => (remote.data[k] || []).length;
+          S.conflictInfo = { gh: n('ingresos') + n('gastos') + n('cancelaciones'), loc: S.pending.length };
+          break;
+        }
         if (resolve === 'theirs') {
           S.base = remote.data; S.sha = remote.sha; S.pending = [];
           break;
@@ -728,29 +849,30 @@ function statusOffline(){
   setStatus('warn', S.pending.length && S.cfg.token ? 'Offline · Pendiente' : 'Sin conexión');
 }
 function askConflict(){
-  actionSheet('Cambios en otro dispositivo',
-    'El Excel de GitHub ha cambiado desde otro dispositivo (el iPad, el ordenador…) y en este tienes cambios sin subir. No se ha sobrescrito nada. Elige qué hacer:\n\n' +
-    '• Juntar los dos: tus cambios se añaden a los de GitHub y no se pierde nada (recomendado).\n' +
-    '• Quedarme con los míos: se suben los datos de este dispositivo y se pierden los cambios hechos en el otro.\n' +
-    '• Quedarme con los de GitHub: se descargan y se pierden los cambios de aquí sin subir.\n\n' +
-    'Si cancelas, no se sube ni se descarga nada y tus cambios quedan pendientes.',
-    [{ label: 'Juntar los dos', fn: () => sync(true, 'merge') },
-     { label: 'Quedarme con los míos', fn: () => sync(true, 'mine') },
-     { label: 'Quedarme con los de GitHub', red: true, fn: () => sync(true, 'theirs') }]);
+  const i = S.conflictInfo || {};
+  actionSheet('Conflicto con GitHub',
+    'El Excel de GitHub se ha cambiado desde otro dispositivo (el iPad, el ordenador…) y aquí tienes cambios sin subir. No se ha sobrescrito nada.\n\n' +
+    '«Juntar los dos» añade tus cambios a los de GitHub sin perder nada. Si te quedas con una sola versión, la otra se pierde.',
+    [{ label: 'Juntar los dos (recomendado)', blue: true, fn: () => sync(true, 'merge') },
+     { label: 'Quedarme con la de este dispositivo', fn: () => sync(true, 'mine') },
+     { label: 'Quedarme con la de GitHub', red: true, fn: () => sync(true, 'theirs') }],
+    [['GitHub', i.gh != null ? `${i.gh} movimientos · cambiado desde otro dispositivo` : 'Cambiado desde otro dispositivo'],
+     ['Este dispositivo', `${i.loc || S.pending.length} cambio${(i.loc || S.pending.length) === 1 ? '' : 's'} sin subir`]]);
 }
-/* Hoja de acciones tipo iOS (para el aviso de conflicto) */
-function actionSheet(title, msg, buttons){
+/* Aviso centrado de cristal (para el conflicto de sincronización) */
+function actionSheet(title, msg, buttons, info){
   $('#asTitle').textContent = title; $('#asMsg').textContent = msg;
+  $('#asInfo').innerHTML = (info || []).map(([t, d]) => `<div class="cv"><b>${esc(t)}</b><small>${esc(d)}</small></div>`).join('');
   const box = $('#asBtns'); box.innerHTML = '';
   buttons.forEach(b => {
     const el = document.createElement('button');
-    el.textContent = b.label; if (b.red) el.className = 'red';
+    el.textContent = b.label; el.className = 'cb' + (b.blue ? ' blue' : '') + (b.red ? ' red' : '');
     el.onclick = () => { closeActionSheet(); b.fn(); };
     box.appendChild(el);
   });
-  $('#overlay2').classList.add('on'); $('#asheet').classList.add('on'); setBarColor();
+  $('#asheet').classList.add('on'); setBarColor();
 }
-function closeActionSheet(){ $('#overlay2').classList.remove('on'); $('#asheet').classList.remove('on'); setBarColor(); }
+function closeActionSheet(){ $('#asheet').classList.remove('on'); setBarColor(); }
 const KINDS = {
   ingresos:      { one:'ingreso',     nuevo:'Nuevo', fem:false, empty:'Aún no hay ingresos.' },
   gastos:        { one:'gasto',       nuevo:'Nuevo', fem:false, empty:'Aún no hay gastos.' },
@@ -773,6 +895,7 @@ function statusIdle(){
 }
 function setStatus(kind, text){
   $('#status').innerHTML = `<span class="dot ${kind}"></span><span>${text}</span>`;
+  $('#btnSync').classList.toggle('spin', kind === 'busy');   // el icono gira mientras sincroniza
 }
 
 /* ---------- Render ---------- */
@@ -903,8 +1026,15 @@ function renderMaterial(d){
 }
 
 /* ---------- UI ---------- */
-function toast(msg){
-  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+// Aviso superior de cristal con icono: ✓ verde (hecho), ! naranja (sin conexión/pendiente), ✕ rojo (error o falta un dato)
+const TOAST_IC = {
+  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="3" stroke-linecap="round"><path d="M12 6v8M12 18.5v.01"/></svg>',
+  err:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+};
+function toast(msg, kind){
+  kind = kind || (/^(Error|Token|Falta|Indica|El importe|Añade tu token)/.test(msg) ? 'err' : /^Sin conexión|Conexión recuperada/.test(msg) ? 'warn' : 'ok');
+  const t = $('#toast'); t.innerHTML = TOAST_IC[kind] + `<span>${esc(msg)}</span>`; t.classList.add('on');
   clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2200);
 }
 let openSheet = null;
@@ -1284,8 +1414,8 @@ $('#btnSync').onclick = () => sync(true);
 const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
 function isDark(){ const t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : darkMQ.matches; }
 function setBarColor(){
-  const dim = $('#overlay').classList.contains('on') || $('#overlay2').classList.contains('on');
-  const c = isDark() ? (dim ? '#3d3d3e' : '#202021') : (dim ? '#686868' : '#f7f7f8');
+  const dim = $('#overlay').classList.contains('on') || $('#asheet').classList.contains('on');
+  const c = isDark() ? (dim ? '#242424' : '#000000') : (dim ? '#626264' : '#e9e9ee');
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.removeAttribute('media'); m.setAttribute('content', c); });
 }
 if (darkMQ.addEventListener) darkMQ.addEventListener('change', setBarColor); else if (darkMQ.addListener) darkMQ.addListener(setBarColor);
@@ -1320,7 +1450,8 @@ placePill(false);
 
 /* Arranque */
 render();
-$('#asCancel').onclick = $('#overlay2').onclick = () => { closeActionSheet(); statusIdle(); };
+$('#asCancel').onclick = () => { closeActionSheet(); statusIdle(); };
+$('#asheet').addEventListener('click', e => { if (e.target === $('#asheet')) $('#asCancel').click(); });
 if (!navigator.onLine && configured()) statusOffline(); else if (S.cfg.token) statusIdle(); else setStatus('ok','Solo lectura');
 sync();
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); });
