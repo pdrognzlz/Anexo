@@ -21,7 +21,7 @@ if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
 <style>
 :root{
   color-scheme:light dark;
-  --sheetBorder:0; --sheetGlow:none; --dimBg:rgba(0,0,0,.58); --bg:#e9e9ee; --card:#fff; --iconBg:#e5e5ea; --iconBorder:rgba(0,0,0,.12); --cajaBorder:rgba(31,157,72,.35); --text:#000; --muted:#6e6e73; --sep:rgba(60,60,67,.24);
+  --sheetBorder:0; --sheetGlow:none; --dimBg:rgba(0,0,0,.58); --bg:#e9e9ee; --card:#fff; --cajaBorder:rgba(31,157,72,.35); --text:#000; --muted:#6e6e73; --sep:rgba(60,60,67,.24);
   --green:#1f9d48; --red:#e5352b; --accent:#30b350; --accentTxt:#fff; --blue:#0a90d4;
   --glass:rgba(255,255,255,.62); --glassBorder:rgba(255,255,255,.75); --glassShadow:0 0 18px rgba(0,0,0,.16),0 0 3px rgba(0,0,0,.08); --tabsBorder:#fff; --tabsBW:2px; --tabsGlow:inset 0 0 8px rgba(255,255,255,.95),;
   --head:rgba(255,255,255,.62); --cajaBg:#dcf2e2;
@@ -31,17 +31,17 @@ if(t!=='auto')document.documentElement.setAttribute('data-theme',t);})();
 :root[data-theme="dark"]{color-scheme:dark}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --sheetBorder:.5px solid rgba(255,255,255,.22); --dimBg:rgba(255,255,255,.14); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.18);
+    --sheetBorder:.5px solid rgba(255,255,255,.22); --dimBg:rgba(255,255,255,.14); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.18);
     --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000; --blue:#0284c7;
     --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:inset 0 0 10px rgba(255,255,255,.09),0 8px 26px rgba(0,0,0,.7); --tabsBorder:rgba(255,255,255,.28); --tabsBW:1px; --tabsGlow:0 0 0 transparent,;
-    --head:rgba(44,44,46,.72); --cajaBg:#12301c; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
+    --head:rgba(44,44,46,.72); --cajaBg:#12301c; --cajaBorder:rgba(48,209,88,.35);
   }
 }
 :root[data-theme="dark"]{
-  --sheetBorder:.5px solid rgba(255,255,255,.22); --dimBg:rgba(255,255,255,.14); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --iconBg:#000; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.18);
+  --sheetBorder:.5px solid rgba(255,255,255,.22); --dimBg:rgba(255,255,255,.14); --sheetGlow:0 0 28px rgba(255,255,255,.09); --bg:#000; --card:#1c1c1e; --text:#fff; --muted:#8e8e93; --sep:rgba(255,255,255,.18);
   --green:#30d158; --red:#ff453a; --accent:#30d158; --accentTxt:#000; --blue:#0284c7;
   --glass:rgba(38,38,38,.55); --glassBorder:rgba(255,255,255,.12); --glassShadow:inset 0 0 10px rgba(255,255,255,.09),0 8px 26px rgba(0,0,0,.7); --tabsBorder:rgba(255,255,255,.28); --tabsBW:1px; --tabsGlow:0 0 0 transparent,;
-  --head:rgba(44,44,46,.72); --cajaBg:#12301c; --iconBorder:rgba(255,255,255,.16); --cajaBorder:rgba(48,209,88,.35);
+  --head:rgba(44,44,46,.72); --cajaBg:#12301c; --cajaBorder:rgba(48,209,88,.35);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -73,7 +73,7 @@ header{position:sticky;top:0;z-index:20;background:var(--head);
 .dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--muted)}
 .dot.ok{background:var(--green)} .dot.busy{background:#ff9f0a;animation:pulse 1s infinite} .dot.err{background:var(--red)} .dot.warn{background:#ff9f0a}
 @keyframes pulse{50%{opacity:.35}}
-.iconbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--iconBg);border:.5px solid var(--iconBorder)}
+.iconbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
 .iconbtn svg{width:19px;height:19px}
 .caja{background:var(--cajaBg);border:1px solid var(--cajaBorder);border-radius:18px;padding:9px 16px 8px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .caja .lbl{font-size:13px;color:var(--muted);font-weight:500}
@@ -440,7 +440,7 @@ html body :is(button,[role="button"]):is(.btn.primary,.btn.danger,.btn.blue,.add
 
 <script>
 'use strict';
-const VERSION = '1.1.3';
+const VERSION = '1.1.4';
 const PAGE = 50;
 const LS = { cfg:'anexo.cfg', base:'anexo.base', pend:'anexo.pending', sha:'anexo.sha', last:'anexo.last', known:'anexo.known' };
 const $ = s => document.querySelector(s);
@@ -597,14 +597,14 @@ function headers(extra){
 }
 async function fetchRemote(){
   const url = apiUrl() + '?ref=' + encodeURIComponent(S.cfg.branch) + '&t=' + Date.now();
-  const res = await fetch(url, {headers: headers(), cache:'no-store'});
+  const res = await fetchT(url, {headers: headers(), cache:'no-store'});
   if (res.status === 404) { await diagnose(); return { data:{ingresos:[],gastos:[],cancelaciones:[]}, sha:null, missing:true }; }
   if (!res.ok) throw httpErr(res);
   const j = await res.json();
   let wb;
   if (j.content) wb = XLSX.read(j.content.replace(/\s/g,''), {type:'base64'});
   else { // archivos grandes: descarga en bruto
-    const raw = await fetch(url, {headers: headers({'Accept':'application/vnd.github.raw'}), cache:'no-store'});
+    const raw = await fetchT(url, {headers: headers({'Accept':'application/vnd.github.raw'}), cache:'no-store'});
     if (!raw.ok) throw httpErr(raw);
     wb = XLSX.read(await raw.arrayBuffer(), {type:'array'});
   }
@@ -614,18 +614,25 @@ async function fetchRemote(){
 // Si el archivo no aparece, averigua qué dato de Ajustes está mal
 async function diagnose(){
   const base = `https://api.github.com/repos/${encodeURIComponent(S.cfg.owner)}/${encodeURIComponent(S.cfg.repo)}`;
-  const r = await fetch(base, {headers: headers(), cache:'no-store'});
+  const r = await fetchT(base, {headers: headers(), cache:'no-store'});
   if (r.status === 404) throw msgErr('Usuario o repositorio no encontrado', 404);
   if (!r.ok) throw httpErr(r);
-  const b = await fetch(base + '/branches/' + encodeURIComponent(S.cfg.branch), {headers: headers(), cache:'no-store'});
+  const b = await fetchT(base + '/branches/' + encodeURIComponent(S.cfg.branch), {headers: headers(), cache:'no-store'});
   if (b.status === 404) throw msgErr(`Rama «${S.cfg.branch}» no encontrada`, 404);
   if (!b.ok) throw httpErr(b);
+}
+// fetch con tiempo máximo: si la red se queda colgada (cobertura débil) se corta y se trata como «sin conexión»
+async function fetchT(url, opts = {}, ms = 20000){
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms);
+  try { return await fetch(url, {...opts, signal: ac.signal}); }
+  catch (e) { if (e.name === 'AbortError') throw new TypeError('Tiempo de espera agotado'); throw e; }
+  finally { clearTimeout(t); }
 }
 function msgErr(msg, status){ const e = new Error(msg); e.msg = msg; e.status = status; return e; }
 async function putRemote(data, sha, msg){
   const body = { message: msg, branch: S.cfg.branch, content: XLSX.write(buildWB(data), {type:'base64', bookType:'xlsx'}) };
   if (sha) body.sha = sha;
-  const res = await fetch(apiUrl(), {method:'PUT', headers: headers({'Content-Type':'application/json'}), body: JSON.stringify(body)});
+  const res = await fetchT(apiUrl(), {method:'PUT', headers: headers({'Content-Type':'application/json'}), body: JSON.stringify(body)}, 40000);
   if (!res.ok) throw httpErr(res);
   return (await res.json()).content.sha;
 }
@@ -655,7 +662,7 @@ async function sync(manual, resolve){
       const remote = await fetchRemote();
       if (remote.missing && !(S.pending.length && S.cfg.token)) throw msgErr(`Archivo «${S.cfg.path}» no encontrado`, 404);
       // GitHub a veces devuelve durante unos segundos una versión anterior que ya conocemos: se ignora y se reintenta
-      if (remote.sha && S.sha && remote.sha !== S.sha && S.known.includes(remote.sha) && resolve !== 'theirs') { stale = true; break; }
+      if (remote.sha && S.sha && remote.sha !== S.sha && S.known.includes(remote.sha) && resolve !== 'theirs' && (S.staleCount || 0) < 3) { stale = true; break; }
       if (S.pending.length && S.cfg.token) {
         // ¿Cambió el Excel de GitHub desde la última vez que este dispositivo lo sincronizó?
         const changedElsewhere = !!(S.sha && remote.sha && remote.sha !== S.sha);
@@ -683,6 +690,7 @@ async function sync(manual, resolve){
     }
     if (S.sha && !S.known.includes(S.sha)) { S.known = S.known.concat(S.sha).slice(-30); save(LS.known, S.known); }
     save(LS.base, S.base); save(LS.pend, S.pending); save(LS.sha, S.sha);
+    if (stale) S.staleCount = (S.staleCount || 0) + 1; else S.staleCount = 0;
     if (stale) {
       statusIdle();
       if (!S.staleRetry) S.staleRetry = setTimeout(() => { S.staleRetry = null; sync(); }, 4000);
@@ -761,7 +769,7 @@ function statusIdle(){
   if (!S.cfg.token) setStatus('ok','Solo lectura');
   else if (S.conflict) setStatus('warn','Conflicto con GitHub');
   else if (S.pending.length) setStatus('warn', navigator.onLine ? 'Pendiente de subir' : 'Offline · Pendiente');
-  else setStatus('ok', S.lastSync ? 'Sincronizado: ' + new Date(S.lastSync).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}) : 'Sincronizado');
+  else setStatus('ok', S.lastSync ? 'Sincronizado: ' + FMT_HM.format(new Date(S.lastSync)) : 'Sincronizado');
 }
 function setStatus(kind, text){
   $('#status').innerHTML = `<span class="dot ${kind}"></span><span>${text}</span>`;
@@ -775,21 +783,26 @@ function totals(d){
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bulb = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>';
+// Formateadores creados una sola vez (toLocaleDateString crea uno nuevo en cada llamada y es lento con muchas tarjetas)
+const FMT_WD = new Intl.DateTimeFormat('es-ES', {weekday:'long'});
+const FMT_MES = new Intl.DateTimeFormat('es-ES', {month:'long'});
+const FMT_MES_ANO = new Intl.DateTimeFormat('es-ES', {month:'long', year:'numeric'});
+const FMT_HM = new Intl.DateTimeFormat('es-ES', {hour:'2-digit', minute:'2-digit'});
 function fmtDate(iso){
   const [y,m,d] = iso.split('-').map(Number);
-  const wd = new Date(y, m-1, d).toLocaleDateString('es-ES', {weekday:'long'});
+  const wd = FMT_WD.format(new Date(y, m-1, d));
   return `${wd[0].toUpperCase() + wd.slice(1)}, ${pad(d)}/${pad(m)}/${y}`;
 }
 function monthLabel(key){
   const [y,m] = key.split('-').map(Number);
-  return new Date(y, m-1, 1).toLocaleDateString('es-ES', {month:'long', year:'numeric'});
+  return FMT_MES_ANO.format(new Date(y, m-1, 1));
 }
 /* ---------- Búsqueda ---------- */
 // Texto en el que se busca: fecha en varios formatos, día de la semana, mes, notas y "focos"
 function haystack(r, kind){
   const [y,m,d] = r.fecha.split('-'), dt = new Date(+y, m-1, +d);
   const parts = [`${d}/${m}/${y}`, `${+d}/${+m}/${y}`, r.fecha,
-    dt.toLocaleDateString('es-ES',{weekday:'long'}), dt.toLocaleDateString('es-ES',{month:'long'}), r.notas || ''];
+    FMT_WD.format(dt), FMT_MES.format(dt), r.notas || ''];
   if (kind === 'ingresos' && r.focos) parts.push('focos');
   if (kind === 'cancelaciones') parts.push('se cancelo el pase cancelacion');
   return norm(parts.join(' '));
@@ -982,8 +995,6 @@ function openForm(rec){
   $('#rowMat').hidden = !isMat; $('#rowPers').hidden = !isMat; $('#groupNotas').hidden = isMat;
   $('#fMat').value = rec && isMat ? rec.tipo : '';
   $('#fPers').value = rec && isMat ? rec.persona || '' : '';
-  $('#sheetForm').classList.toggle('k-gas', S.tab === 'gastos');
-  $('#sheetForm').classList.toggle('k-can', S.tab === 'cancelaciones');
   $('#fFecha').value = rec ? (rec.fecha || today()) : today(); showFecha();
   S.matDateSet = false;
   $('#fFocos').checked = rec ? !!rec.focos : false;
@@ -1221,7 +1232,7 @@ async function runDiag(){
   try {
     // Paso 1: conexión con GitHub (sin token)
     try {
-      const r = await fetch('https://api.github.com/rate_limit', {cache:'no-store'});
+      const r = await fetchT('https://api.github.com/rate_limit', {cache:'no-store'});
       lines.push(`✅ <b>Paso 1 (conexión con GitHub):</b> correcta (HTTP ${r.status}).`);
     } catch (e) {
       lines.push(`❌ <b>Paso 1 (conexión con GitHub):</b> bloqueada (${esc(e.message)}). Comprueba que tienes internet y que ningún bloqueador, VPN o cortafuegos impide el acceso a ${code('api.github.com')}.`);
@@ -1232,7 +1243,7 @@ async function runDiag(){
     if (!c.token) {
       lines.push('ℹ️ <b>Paso 2 (token):</b> no hay token. La app funciona en modo solo lectura; para añadir, editar o eliminar, pega tu token.');
     } else {
-      const r = await fetch('https://api.github.com/user', {headers: headers(), cache:'no-store'});
+      const r = await fetchT('https://api.github.com/user', {headers: headers(), cache:'no-store'});
       if (r.ok) { const u = await r.json(); lines.push(`✅ <b>Paso 2 (token):</b> válido · autenticado como <b>${esc(u.login)}</b>.`); }
       else { lines.push(`❌ <b>Paso 2 (token):</b> GitHub rechazó el token (HTTP ${r.status}). Puede estar mal copiado o caducado: genera uno nuevo y pégalo sin espacios.`); return; }
     }
@@ -1240,7 +1251,7 @@ async function runDiag(){
     // Paso 3: repositorio
     if (!c.owner || !c.repo) { lines.push('❌ <b>Paso 3 (repositorio):</b> falta rellenar el usuario o el repositorio.'); return; }
     const base = `https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}`;
-    const rr = await fetch(base, {headers: headers(), cache:'no-store'});
+    const rr = await fetchT(base, {headers: headers(), cache:'no-store'});
     if (!rr.ok) {
       lines.push(`❌ <b>Paso 3 (repositorio):</b> no se encontró ${code(c.owner + '/' + c.repo)} (HTTP ${rr.status}). ` +
         (c.token ? 'Revisa el usuario y el repositorio, o que el token tenga acceso a ese repositorio.' : 'Revisa el usuario y el repositorio; si es privado, hace falta un token.'));
@@ -1250,12 +1261,12 @@ async function runDiag(){
     lines.push(`✅ <b>Paso 3 (repositorio):</b> encontrado (${rd.private ? 'privado' : 'público'}).`);
     draw();
     // Paso 4: rama de datos
-    const br = await fetch(base + '/branches/' + encodeURIComponent(c.branch), {headers: headers(), cache:'no-store'});
+    const br = await fetchT(base + '/branches/' + encodeURIComponent(c.branch), {headers: headers(), cache:'no-store'});
     if (!br.ok) { lines.push(`❌ <b>Paso 4 (rama):</b> no existe la rama ${code(c.branch)} (HTTP ${br.status}). Créala en GitHub o corrige el nombre.`); return; }
     lines.push(`✅ <b>Paso 4 (rama):</b> ${code(c.branch)} encontrada.`);
     draw();
     // Paso 5: archivo Excel
-    const fr = await fetch(apiUrl() + '?ref=' + encodeURIComponent(c.branch) + '&t=' + Date.now(), {headers: headers(), cache:'no-store'});
+    const fr = await fetchT(apiUrl() + '?ref=' + encodeURIComponent(c.branch) + '&t=' + Date.now(), {headers: headers(), cache:'no-store'});
     if (fr.status === 404) lines.push(`ℹ️ <b>Paso 5 (archivo):</b> ${code(c.path)} aún no existe en la rama ${code(c.branch)}. ${c.token ? 'Se creará solo al añadir el primer dato.' : 'Súbelo a la rama o añade un token para que la app lo cree.'}`);
     else if (fr.ok) { const j = await fr.json(); lines.push(`✅ <b>Paso 5 (archivo):</b> ${code(c.path)} encontrado (SHA ${code((j.sha || '').slice(0, 7))}). ${c.token ? '¡Todo listo para sincronizar!' : 'Todo listo en modo solo lectura.'}`); }
     else lines.push(`❌ <b>Paso 5 (archivo):</b> error al consultar el archivo (HTTP ${fr.status}).`);
@@ -1299,7 +1310,11 @@ const head = document.querySelector('header');
 const setHeadH = () => document.documentElement.style.setProperty('--headH', head.offsetHeight + 'px');
 setHeadH();
 if (window.ResizeObserver) new ResizeObserver(setHeadH).observe(head, {box:'border-box'});
-['resize','orientationchange','load','pageshow'].forEach(ev => window.addEventListener(ev, () => { setHeadH(); placePill(false); }));
+let _rz = 0;
+['resize','orientationchange','load','pageshow'].forEach(ev => window.addEventListener(ev, () => {
+  if (_rz) return;
+  _rz = requestAnimationFrame(() => { _rz = 0; setHeadH(); placePill(false); });
+}));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { setHeadH(); placePill(false); });
 placePill(false);
 
